@@ -96,6 +96,8 @@ MANUAL_IMAGES = {
 # gameplay before the shot. Each step is a (verb, arg) tuple:
 #   ("click",   fraction (x, y))   -- mouse click at viewport fraction (focus / start)
 #   ("select",  css selector)      -- click a specific DOM element (menu buttons)
+#   ("tap",     button text)       -- JS-click the first <button> containing the
+#                                     text, polling up to 2 min until it exists
 #   ("press",   key)               -- tap a key
 #   ("down",    key)               -- hold a key (auto-released at the end)
 #   ("up",      key)               -- release a held key
@@ -105,10 +107,19 @@ MANUAL_IMAGES = {
 CENTER = (0.5, 0.6)
 ACTIONS = {
     "game-toepferscheibe": [
-        # The start screen is a plain welcome text; put the clay on the wheel so
-        # the shot shows the 3D pottery wheel. (0.5, 0.82) is the "Ton auf die
-        # Scheibe legen" button at the 1280x800 viewport.
-        ("click", (0.5, 0.82)), ("wait", 4000),
+        # Shoot a finished, glazed and fired pot rather than the raw clay lump:
+        # clay on the wheel -> hollow -> random shape -> glaze -> kiln -> take out.
+        # "tap", not "select": the WebGL loop keeps Playwright's actionability
+        # wait from ever settling (15s timeouts, measured). Firing takes ~1 min
+        # headless; "tap" polls until the take-out button appears. The random
+        # shape means each recapture shows a different pot.
+        ("tap", "Ton auf die Scheibe legen"), ("wait", 2500),
+        ("tap", "Für mich aushöhlen"), ("wait", 2500),
+        ("tap", "Zufällige Form"), ("wait", 2500),
+        ("tap", "Fertig – Glasieren"), ("wait", 2500),
+        ("tap", "Seladon"), ("wait", 2500),
+        ("tap", "In den Ofen"), ("wait", 2500),
+        ("tap", "Stück herausnehmen"), ("wait", 4000),
     ],
     "game-rhyflitzer": [
         # The start dialog covers the town; start the race so the shot shows the
@@ -340,6 +351,24 @@ ACTIONS = {
 }
 
 
+TAP_JS = """text => {
+    const button = [...document.querySelectorAll("button")]
+        .find(b => b.textContent.includes(text));
+    if (!button) return false;
+    button.click();
+    return true;
+}"""
+
+
+def tap_button(page, text: str) -> None:
+    """Click a button by its text from JS, bypassing Playwright's actionability wait."""
+    for _ in range(240):
+        if page.evaluate(TAP_JS, text):
+            return
+        page.wait_for_timeout(500)
+    raise TimeoutError(f"no button with text {text!r} after 2 min")
+
+
 def run_actions(page, steps) -> None:
     """Execute an action recipe, tracking held keys so they're always released."""
     held = []
@@ -356,6 +385,8 @@ def run_actions(page, steps) -> None:
                 # has no GPU) can take >5s just to scroll the element into view --
                 # game-wipfelkratzer measured 7.2s for a plainly visible button.
                 page.click(arg, timeout=15000)
+            elif verb == "tap":
+                tap_button(page, arg)
             elif verb == "press":
                 page.keyboard.press(arg)
             elif verb == "down":
