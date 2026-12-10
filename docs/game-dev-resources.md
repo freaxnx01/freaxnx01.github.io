@@ -61,5 +61,8 @@ Format:
 ## Tools
 
 - [Tweakpane](https://tweakpane.github.io/docs/) — compact debug/tuning panel with sliders, colours and monitors; used by awards.racing. License: MIT. Used in: -
+- [Tripo Studio](https://studio.tripo3d.ai/) — AI text/image-to-3D model generator (GLB export). License: commercial service, output rights depend on plan. Used in: game-geography-quiz, game-rhyflitzer
+- [Suno](https://suno.com/) — AI music and song generator, also reachable through the Suno MCP server. License: commercial service, commercial use of output needs a paid plan. Used in: game-photo-puzzler, game-rhyflitzer, game-tschau-sepp
+- [Higgsfield](https://higgsfield.ai/) — AI image and video generator, e.g. for trailers and promo clips. License: commercial service, output rights depend on plan. Used in: -
 
 ## Tutorials & references
