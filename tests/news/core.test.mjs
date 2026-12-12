@@ -119,3 +119,90 @@ test('renders_post_for_unknown_game', () => {
   assert.ok(!html.includes('ytimg'), 'no video block');
   assert.match(html, /href="https:\/\/freax\.games\/"/, 'play falls back to the hub');
 });
+
+// --- Task 3: seen state and the hub strip ---
+
+const { readSeen, markSeen, hasSeenStore, unseenGames, renderTeaser } = core;
+
+function fakeStorage(initial) {
+  const data = Object.assign({}, initial);
+  return {
+    data,
+    getItem: (k) => (k in data ? data[k] : null),
+    setItem: (k, v) => { data[k] = String(v); },
+  };
+}
+
+const THROWING = {
+  getItem() { throw new Error('denied'); },
+  setItem() { throw new Error('denied'); },
+};
+
+const TODAY = '2026-12-12';
+// 10, 20 and 40 days before TODAY.
+const AGED = [
+  { id: 'a', date: '2026-12-02', game: 'tschau-sepp' },
+  { id: 'b', date: '2026-11-22', game: 'geography-quiz' },
+  { id: 'c', date: '2026-11-02', game: 'neon-pong' },
+];
+
+test('unseen_games_windows_are_30_days_stored_and_14_days_on_first_visit', () => {
+  assert.deepEqual([...unseenGames(AGED, [], TODAY, true)].sort(),
+    ['geography-quiz', 'tschau-sepp']);
+  assert.deepEqual([...unseenGames(AGED, [], TODAY, false)], ['tschau-sepp']);
+});
+
+test('unseen_games_skips_seen_ids', () => {
+  assert.deepEqual([...unseenGames(AGED, ['a'], TODAY, true)], ['geography-quiz']);
+  assert.deepEqual([...unseenGames(AGED, ['a', 'b', 'c'], TODAY, true)], []);
+});
+
+test('unseen_games_never_returns_hub', () => {
+  const posts = [{ id: 'h', date: TODAY, game: 'hub' }, { id: 'a', date: TODAY }];
+  assert.deepEqual([...unseenGames(posts, [], TODAY, true)], []);
+  assert.deepEqual([...unseenGames([], [], TODAY, true)], []);
+  assert.deepEqual([...unseenGames(null, null, TODAY, true)], []);
+});
+
+test('seen_store_round_trip', () => {
+  const store = fakeStorage();
+  assert.deepEqual(readSeen(store), []);
+  assert.equal(hasSeenStore(store), false);
+  markSeen(store, ['a', 'b']);
+  assert.deepEqual(readSeen(store).sort(), ['a', 'b']);
+  assert.equal(hasSeenStore(store), true);
+  markSeen(store, ['b', 'c']);
+  assert.deepEqual(readSeen(store).sort(), ['a', 'b', 'c'], 'ids are merged, not replaced');
+  markSeen(store, []);
+  assert.deepEqual(readSeen(store).sort(), ['a', 'b', 'c']);
+});
+
+test('seen_store_survives_throwing_storage', () => {
+  assert.deepEqual(readSeen(THROWING), []);
+  assert.equal(hasSeenStore(THROWING), false);
+  assert.doesNotThrow(() => markSeen(THROWING, ['a']));
+  assert.deepEqual(readSeen(null), []);
+  assert.doesNotThrow(() => markSeen(null, ['a']));
+  assert.deepEqual(readSeen(fakeStorage({ 'gg-news-seen': 'not json' })), []);
+  assert.deepEqual(readSeen(fakeStorage({ 'gg-news-seen': '{"a":1}' })), [],
+    'a non-array value is ignored');
+});
+
+test('renders_teaser_for_the_hub_strip', () => {
+  const html = renderTeaser(POST, 'de', CARDS);
+  assert.match(html, /data-news-id="2026-12-12-geo-gleiche-orte"/);
+  assert.match(html, /data-news-game="geography-quiz"/);
+  assert.match(html, /href="\/news\/#2026-12-12-geo-gleiche-orte"/, 'title links to the post');
+  assert.ok(html.includes('Buchs, Buchs oder Buchs?'));
+  assert.ok(html.includes('Neuer Modus mit <strong>Gleichnamigen</strong>.'));
+  assert.ok(html.includes('Geography Quiz'));
+  assert.ok(!html.includes('<iframe'));
+  assert.match(html, /class="[^"]*news-teaser__play[^"]*"[^>]*href="https:\/\/geography-quiz\.freax\.games\/\?go=same-places"/);
+
+  const bare = { id: '2026-11-01-hub', date: '2026-11-01', game: 'hub',
+                 title: { de: 'Hub', en: 'Hub' }, text: { de: 'Da.', en: 'There.' } };
+  const plain = renderTeaser(bare, 'en', CARDS);
+  assert.match(plain, /data-news-game="hub"/);
+  assert.ok(plain.includes('There.'));
+  assert.match(plain, /href="https:\/\/freax\.games\/"/);
+});

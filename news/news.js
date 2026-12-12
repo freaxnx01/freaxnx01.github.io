@@ -18,10 +18,18 @@
   var cards = {};
   var failed = false;
 
-  // Private mode can make localStorage throw on access — never break the page for it.
+  // Private mode can make localStorage throw on mere access — never break the page.
+  function store() {
+    try {
+      return window.localStorage || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function read(key) {
     try {
-      return localStorage.getItem(key);
+      return store() ? store().getItem(key) : null;
     } catch (e) {
       return null;
     }
@@ -29,31 +37,35 @@
 
   function write(key, value) {
     try {
-      localStorage.setItem(key, value);
+      if (store()) store().setItem(key, value);
     } catch (e) {
       /* ignored */
     }
   }
 
-  /* The hub cards, from the hub root's HTML: slug out of the icon file name,
-     title out of the heading, play link out of .card__play. */
   function parseCards(html) {
-    var out = {};
-    if (!html) return out;
-    var doc = new DOMParser().parseFromString(html, "text/html");
-    Array.prototype.forEach.call(doc.querySelectorAll("article.card"), function (card) {
-      var thumb = card.querySelector(".card__thumb");
-      var match = /assets\/game-(.+)-icon\.png/.exec((thumb && thumb.getAttribute("src")) || "");
-      if (!match) return;
-      var title = card.querySelector(".card__title");
-      var play = card.querySelector(".card__play");
-      out[match[1]] = {
-        title: title ? title.textContent.trim() : match[1],
-        thumb: core.absUrl(thumb.getAttribute("src")),
-        play: play ? play.getAttribute("href") : "",
-      };
+    return core.cardsFrom(html ? new DOMParser().parseFromString(html, "text/html") : null);
+  }
+
+  /* A post counts as read once at least half of it has been on screen (or it fills
+     half the viewport, for a post taller than the window). That is what clears the
+     NEU/NEW marker of its game on the hub. */
+  function watchForSeen() {
+    if (!window.IntersectionObserver) return;
+    var observer = new IntersectionObserver(function (entries) {
+      var ids = [];
+      entries.forEach(function (entry) {
+        var enough = entry.intersectionRatio >= 0.5 ||
+          entry.intersectionRect.height >= window.innerHeight * 0.5;
+        if (!entry.isIntersecting || !enough) return;
+        ids.push(entry.target.id);
+        observer.unobserve(entry.target);
+      });
+      if (ids.length) core.markSeen(store(), ids);
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    list.querySelectorAll(".news-post").forEach(function (post) {
+      observer.observe(post);
     });
-    return out;
   }
 
   function scrollToHash() {
@@ -81,8 +93,16 @@
     list.innerHTML = posts.map(function (post) {
       return core.renderPost(post, lang, cards);
     }).join("");
+    watchForSeen();
     scrollToHash();
   }
+
+  // Opening a game straight from its post counts as having read that post.
+  list.addEventListener("click", function (e) {
+    var link = e.target.closest && e.target.closest(".news-post__play");
+    var post = link && link.closest(".news-post");
+    if (post) core.markSeen(store(), [post.id]);
+  });
 
   Object.keys(buttons).forEach(function (code) {
     if (!buttons[code]) return;

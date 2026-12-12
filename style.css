@@ -434,6 +434,143 @@ body {
 /* News: /news/ page (news/news.js) and the strip on the hub root (news/news-hub.js) */
 .news-lang { display: flex; gap: 0.5rem; }
 
+.hub__brandlinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hub__news {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hub__news:hover,
+.hub__news:focus-visible {
+  border-color: var(--accent);
+  background: var(--bg-card-hover);
+}
+
+/* The strip of latest posts on the hub root, above the Featured row */
+.news-strip { margin: 0 0 2.5rem; }
+.news-strip[hidden] { display: none; }
+
+.news-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.9rem;
+}
+
+.news-strip__title {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0;
+}
+
+.news-strip__all {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.news-strip__all:hover { text-decoration: underline; }
+
+.news-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.news-teaser {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.news-teaser__meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0;
+}
+.news-teaser__game { color: var(--accent); }
+
+.news-teaser__title {
+  font-family: var(--mono);
+  font-size: 1rem;
+  margin: 0;
+}
+.news-teaser__title a { color: var(--text); text-decoration: none; }
+.news-teaser__title a:hover { color: var(--accent); }
+
+.news-teaser__text {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  margin: 0;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-teaser__play {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  text-decoration: none;
+  color: var(--bg);
+  background: var(--accent);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.news-teaser__play:hover { filter: brightness(1.1); }
+
+/* "New in the game" — independent of badge--new, which means "new game" */
+.card__news-badge {
+  color: var(--bg);
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  font-weight: 700;
+}
+.card__news-badge::before { content: "📣 "; }
+
+@media (max-width: 700px) {
+  .news-strip__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+  }
+  .news-teaser { scroll-snap-align: start; }
+}
+
 .news-intro {
   color: var(--text-dim);
   margin: 0 0 0.6rem;
