@@ -62,18 +62,23 @@
     img.removeAttribute("src");
   }
 
-  // Any element carrying data-full opens the lightbox.
-  document.querySelectorAll("[data-full]").forEach(function (el) {
-    function activate() {
-      open(el.getAttribute("data-full"), el.getAttribute("data-title") || "");
-    }
-    el.addEventListener("click", activate);
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        activate();
-      }
-    });
+  // Any element carrying data-full opens the lightbox. Delegated, so the post
+  // images news.js renders after its fetch work the same as the static cards.
+  function target(node) {
+    return node && node.closest ? node.closest("[data-full]") : null;
+  }
+
+  document.addEventListener("click", function (e) {
+    var el = target(e.target);
+    if (el) open(el.getAttribute("data-full"), el.getAttribute("data-title") || "");
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var el = target(e.target);
+    if (!el) return;
+    e.preventDefault();
+    open(el.getAttribute("data-full"), el.getAttribute("data-title") || "");
   });
 
   overlay.addEventListener("click", function (e) {
