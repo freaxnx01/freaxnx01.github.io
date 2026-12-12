@@ -52,6 +52,16 @@
       </dl>
       <p class="news-subscribe__app"><a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy.sh</a></p>
     </section>
+
+    <!-- Newsletter: the Brevo double-opt-in form. news.js shows this box and loads the
+         iframe once NEWSLETTER_FORM holds the form URL; empty constant = stays hidden. -->
+    <section class="news-subscribe news-newsletter" id="news-newsletter"
+             aria-labelledby="news-newsletter-title" hidden>
+      <h2 class="news-subscribe__title" id="news-newsletter-title" data-news-mail-title></h2>
+      <p class="news-subscribe__text" data-news-mail-text></p>
+      <div class="news-newsletter__frame" data-news-mail-frame></div>
+      <p class="news-subscribe__app"><a href="/privacy/" data-news-mail-privacy></a></p>
+    </section>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">

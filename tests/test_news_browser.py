@@ -360,3 +360,66 @@ def test_subscribe_box_names_the_ntfy_server_and_topic(browser, base):
     assert "https://ntfy.home.freaxnx01.ch" in box.inner_text()
     assert "freax-games" in box.inner_text()
     page.close()
+
+
+# --- Task 7: newsletter sign-up box and the privacy page ---
+
+def test_newsletter_box_hidden_while_no_form_url_is_set(browser, base):
+    page, errors = open_news(browser, base)
+    page.wait_for_selector(".news-post")
+    assert page.locator("#news-newsletter").count() == 1, "the box is in the markup"
+    assert page.is_hidden("#news-newsletter"), \
+        "without NEWSLETTER_FORM the sign-up box stays hidden"
+    assert page.locator("#news-newsletter iframe").count() == 0
+    assert errors == []
+    page.close()
+
+
+def test_newsletter_box_shows_the_form_once_the_url_is_set(browser, base):
+    """The maintainer only fills NEWSLETTER_FORM in; nothing else changes."""
+    form = "https://example.test/brevo-form"
+    source = (ROOT / "news" / "news.js").read_text().replace(
+        'NEWSLETTER_FORM = ""', f'NEWSLETTER_FORM = "{form}"')
+    assert f'NEWSLETTER_FORM = "{form}"' in source, "news.js must keep the empty constant"
+    routes = [
+        ("**/news/news.js", lambda r: r.fulfill(
+            status=200, content_type="text/javascript", body=source)),
+        (f"{form}*", lambda r: r.fulfill(
+            status=200, content_type="text/html", body="<!doctype html><title>form</title>")),
+    ]
+    page, errors = open_news(browser, base, locale="de-CH", routes=routes)
+    page.wait_for_selector("#news-newsletter iframe")
+    frame = page.locator("#news-newsletter iframe")
+    assert frame.get_attribute("src") == form
+    assert frame.get_attribute("loading") == "lazy"
+    assert frame.get_attribute("title")
+    assert page.get_attribute("#news-newsletter a[href='/privacy/']", "href") == "/privacy/"
+    assert errors == []
+    page.close()
+
+
+def test_hub_footer_links_the_privacy_page(browser, base):
+    page = browser.new_page()
+    page.goto(f"{base}/")
+    page.wait_for_selector(".hub__footer")
+    assert page.get_attribute(".hub__footer a[href='/privacy/']", "href") == "/privacy/"
+    assert "Privacy" in page.inner_text(".hub__footer")
+    page.close()
+
+
+def test_privacy_page_names_the_processors_in_both_languages(browser, base):
+    page = browser.new_page()
+    page.goto(f"{base}/privacy/")
+    de = page.inner_text("#privacy-de")
+    en = page.inner_text("#privacy-en")
+    assert page.get_attribute("#privacy-de", "lang") == "de"
+    assert page.get_attribute("#privacy-en", "lang") == "en"
+    for text in (de, en):
+        assert "Brevo" in text
+        assert "ntfy" in text
+        assert "news@freax.games" in text or "freax.games" in text
+    assert "Frankreich" in de and "France" in en
+    assert "Schweiz" in de and "Switzerland" in en
+    assert "Double-Opt-in" in de or "Double Opt-in" in de
+    assert page.get_attribute(".news-links a[href='/']", "href") == "/"
+    page.close()
