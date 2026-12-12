@@ -40,6 +40,12 @@
         "Kein Konto nötig, Mitlesen geht ohne Anmeldung.",
       notifyServer: "Server",
       notifyTopic: "Topic",
+      mailTitle: "Newsletter per E-Mail",
+      mailText: "Einmal pro Woche eine kurze Mail mit den Neuigkeiten — und nur dann, " +
+        "wenn es welche gab. Nach der Anmeldung kommt eine Bestätigungsmail; " +
+        "abmelden kannst du in jeder Mail mit einem Klick.",
+      mailFrame: "Newsletter-Anmeldung",
+      mailPrivacy: "Datenschutz",
     },
     en: {
       play: "Play it",
@@ -56,6 +62,12 @@
         "reading the topic works without signing in.",
       notifyServer: "Server",
       notifyTopic: "Topic",
+      mailTitle: "Newsletter by e-mail",
+      mailText: "One short mail a week with what is new — and only when there was " +
+        "something. You get a confirmation mail after signing up, and every mail has " +
+        "an unsubscribe link. The mails are written in German.",
+      mailFrame: "Newsletter sign-up",
+      mailPrivacy: "Privacy",
     },
   };
 

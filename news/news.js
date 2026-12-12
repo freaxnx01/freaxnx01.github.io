@@ -8,6 +8,9 @@
   if (!core || !list) return;
 
   var LANG_KEY = "gg-news-lang";
+  /* The Brevo double-opt-in form of the newsletter. The maintainer pastes its URL in
+     here; while it is empty the sign-up box stays hidden (nothing to sign up to). */
+  var NEWSLETTER_FORM = "";
   // Header, subscribe box and the like: one data attribute per string in news-core.js.
   var TEXTS = {
     "[data-news-intro]": "intro",
@@ -16,6 +19,9 @@
     "[data-news-notify-text]": "notifyText",
     "[data-news-notify-server]": "notifyServer",
     "[data-news-notify-topic]": "notifyTopic",
+    "[data-news-mail-title]": "mailTitle",
+    "[data-news-mail-text]": "mailText",
+    "[data-news-mail-privacy]": "mailPrivacy",
   };
   var buttons = { de: document.getElementById("news-lang-de"),
                   en: document.getElementById("news-lang-en") };
@@ -75,6 +81,25 @@
     });
   }
 
+  /* The sign-up box: hidden without a form URL, otherwise the Brevo form in an
+     iframe (loaded lazily, created once, its title follows the language). */
+  function newsletter(text) {
+    var box = document.getElementById("news-newsletter");
+    if (!box || !NEWSLETTER_FORM) return;
+    box.hidden = false;
+    var slot = box.querySelector("[data-news-mail-frame]");
+    if (!slot) return;
+    var frame = slot.querySelector("iframe");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.className = "news-newsletter__iframe";
+      frame.setAttribute("loading", "lazy");
+      frame.setAttribute("src", NEWSLETTER_FORM);
+      slot.appendChild(frame);
+    }
+    frame.setAttribute("title", text.mailFrame);
+  }
+
   function scrollToHash() {
     var id = decodeURIComponent((location.hash || "").slice(1));
     var el = id && document.getElementById(id);
@@ -94,6 +119,9 @@
         buttons[code].classList.toggle("is-active", code === lang);
       }
     });
+
+    // The sign-up box does not depend on the posts loading.
+    newsletter(text);
 
     if (failed || posts.length === 0) {
       list.innerHTML = '<p class="news-empty">' + text.empty + "</p>";
