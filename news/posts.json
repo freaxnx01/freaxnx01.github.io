@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "id": "2026-12-12-rhyflitzer-super-cub",
+    "date": "2026-12-12",
+    "game": "rhyflitzer",
+    "title": {
+      "de": "Abheben in Schupfart",
+      "en": "Take off from Schupfart"
+    },
+    "text": {
+      "de": "In **Rhyflitzer** kannst Du jetzt fliegen: Steig am Flugplatz Schupfart in die gelbe **Super Cub**, starte von der Graspiste und lande auf jeder Strasse. Mit C geht's ins Cockpit, mit gehaltenem N gibt's einen Nitro-Schub.",
+      "en": "You can fly in **Rhyflitzer** now: board the yellow **Super Cub** at Schupfart airfield, take off from the grass strip and land on any road. Press C for the cockpit, hold N for a nitro boost."
+    },
+    "images": [
+      "news/img/2026-12-12-rhyflitzer-super-cub.webp"
+    ]
+  },
+  {
+    "id": "2026-12-12-barrel-blast-wave",
+    "date": "2026-12-12",
+    "game": "barrel-shooter",
+    "title": {
+      "de": "Die Welle rollt an",
+      "en": "Here comes the wave"
+    },
+    "text": {
+      "de": "**Barrel Blast** hat neue Werkzeuge: eine **Welle**, die alles wegspült, einen Strudel, der die Teile anzieht, und einen Traktorstrahl. Neu zum Umwerfen gibt es eine **Fasswand** und eine **Kistenwand**, und zu zweit spielt Ihr online **Jenga**.",
+      "en": "**Barrel Blast** has new tools: a **wave** that sweeps everything away, a gravity well that pulls the pieces in, and a tractor beam. New to knock down: a **barrel wall** and a **crate wall**, and two players can play **Jenga** online."
+    },
+    "images": [
+      "news/img/2026-12-12-barrel-blast-wave.webp"
+    ]
+  }
+]
