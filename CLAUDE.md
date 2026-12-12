@@ -32,6 +32,17 @@ Cards of mobile-ready games carry `data-mobile="true"`:
 mobile-ready only when all four points in `docs/mobile-readiness.md` are met (touch,
 installable, iPhone hint, reload); touch alone is not enough.
 
+## News
+
+Posts for friends and family live in `news/posts.json` (newest first, DE + EN,
+plain text with `**bold**`). After editing it run `python3 scripts/build_news.py` and
+commit `news/feed.de.xml` / `news/feed.en.xml` with the post; `/news/` and the hub
+strip render it client-side. `python3 scripts/news_candidates.py` lists changelog
+entries worth a post. Highlights only, family tone — never commit messages, and the
+**maintainer approves every post** before it is pushed. A post's `play` link deep-links
+into the game, convention `?go=<id>` (same ids as the testhub items).
+`scripts/news_ntfy.py` pushes genuinely new post ids to ntfy (topic `freax-games`).
+
 ## YouTube
 
 One channel for all games, one playlist per game (#35):

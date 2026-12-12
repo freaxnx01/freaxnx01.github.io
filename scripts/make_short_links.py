@@ -15,7 +15,7 @@ from hubsite import game_url, play_repo
 ARTICLE_RE = re.compile(r'<article class="card"[^>]*>(.*?)</article>', re.DOTALL)
 ICON_RE = re.compile(r'<img class="card__thumb" src="assets/game-([a-z0-9-]+)-icon\.png"')
 ANY_PLAY_RE = re.compile(r'class="card__play" href="(https://[^"]+)"')
-RESERVED = {"games", "docs", "scripts", "testhub", "tests", "assets", "links"}
+RESERVED = {"games", "docs", "scripts", "testhub", "tests", "assets", "links", "news", "privacy"}
 MARKER = '<meta name="generator" content="make_short_links">'
 
 

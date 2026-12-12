@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News · freax.games</title>
+  <meta name="description" content="What is new across the games on freax.games — in German and English.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#0e1016">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="alternate" type="application/atom+xml" hreflang="de" title="freax.games News (Deutsch)" href="feed.de.xml">
+  <link rel="alternate" type="application/atom+xml" hreflang="en" title="freax.games News (English)" href="feed.en.xml">
+</head>
+<body>
+  <main class="hub">
+    <header class="hub__header">
+      <div class="hub__brandbar">
+        <h1 class="hub__brand">
+          <a href="/" class="hub__logo"><img src="../assets/brand/logo-on-dark.svg" alt="freax.games" width="222" height="48"></a>
+          <span class="hub__tagline">News</span>
+        </h1>
+        <div class="news-lang" role="group" aria-label="Sprache / Language">
+          <button type="button" class="filter-btn" id="news-lang-de" aria-pressed="false" lang="de">Deutsch</button>
+          <button type="button" class="filter-btn" id="news-lang-en" aria-pressed="false" lang="en">English</button>
+        </div>
+      </div>
+      <p class="news-intro" data-news-intro></p>
+      <p class="news-links">
+        <a href="/" data-news-back></a>
+        <span aria-hidden="true">·</span>
+        <a href="feed.de.xml">Atom DE</a>
+        <span aria-hidden="true">·</span>
+        <a href="feed.en.xml">Atom EN</a>
+      </p>
+    </header>
+
+    <!-- Filled by news.js from news/posts.json; one line of text when that fails. -->
+    <section class="news-list" id="news-list" aria-live="polite"></section>
+
+    <!-- ntfy push: the topic is readable without an account; news.js fills the text. -->
+    <section class="news-subscribe" id="news-subscribe" aria-labelledby="news-subscribe-title">
+      <h2 class="news-subscribe__title" id="news-subscribe-title" data-news-notify-title></h2>
+      <p class="news-subscribe__text" data-news-notify-text></p>
+      <dl class="news-subscribe__fields">
+        <dt data-news-notify-server></dt>
+        <dd><code>https://ntfy.home.freaxnx01.ch</code></dd>
+        <dt data-news-notify-topic></dt>
+        <dd><code>freax-games</code></dd>
+      </dl>
+      <p class="news-subscribe__app"><a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy.sh</a></p>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+    <img class="lightbox__img" src="" alt="">
+    <div class="lightbox__caption"></div>
+  </div>
+
+  <script src="news-core.js"></script>
+  <script src="../lightbox.js"></script>
+  <script src="news.js"></script>
+</body>
+</html>

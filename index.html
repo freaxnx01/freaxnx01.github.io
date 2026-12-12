@@ -10,6 +10,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#0e1016">
   <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/atom+xml" hreflang="de" title="freax.games News (Deutsch)" href="news/feed.de.xml">
+  <link rel="alternate" type="application/atom+xml" hreflang="en" title="freax.games News (English)" href="news/feed.en.xml">
 </head>
 <body>
   <main class="hub">
@@ -19,13 +21,26 @@
           <a href="/" class="hub__logo"><img src="assets/brand/logo-on-dark.svg" alt="freax.games" width="222" height="48"></a>
           <span class="hub__tagline">Browser Games Hub</span>
         </h1>
+        <div class="hub__brandlinks">
+        <a class="hub__news" href="/news/">📣 News</a>
         <a class="hub__yt" href="https://www.youtube.com/@freax-games" target="_blank" rel="noopener" aria-label="freax-games on YouTube (opens in a new tab)">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>
           <span>YouTube</span>
         </a>
+        </div>
       </div>
       <p>A handful of finished browser games — card games, tank battles, physics shooters and retro clones. Click a screenshot to enlarge, or hit Play to jump straight in.</p>
     </header>
+
+    <!-- News: the latest posts of news/posts.json, filled by news/news-hub.js.
+         Stays visible while a search or filter is active (it is not a game list). -->
+    <section class="news-strip" id="news-strip" aria-labelledby="news-strip-title" hidden>
+      <div class="news-strip__head">
+        <h2 class="news-strip__title" id="news-strip-title">📣 <span data-news-strip-label>News</span></h2>
+        <a class="news-strip__all" href="/news/" data-news-all>All news →</a>
+      </div>
+      <div class="news-strip__grid"></div>
+    </section>
 
     <!-- Featured: filled by featured.js from the cards marked data-featured="1|2|3" (order) -->
     <section class="featured" id="featured" aria-labelledby="featured-title" hidden>
@@ -694,6 +709,8 @@
     <div class="lightbox__caption"></div>
   </div>
 
+  <script src="news/news-core.js"></script>
+  <script src="news/news-hub.js"></script>
   <script src="featured.js"></script>
   <script src="lightbox.js"></script>
   <script src="filter.js"></script>
