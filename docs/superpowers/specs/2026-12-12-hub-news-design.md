@@ -58,7 +58,7 @@ Maintainer picked **B** (2026-12-12).
 ## Decided by the maintainer
 
 - Audience friends and family, highlights only (2026-12-12).
-- Newsletter as a weekly digest; provider chosen after a comparison (2026-12-12).
+- Newsletter as a weekly digest; own digest workflow, sending through Brevo, sender `news@freax.games` (2026-12-12).
 - Channels: hub news area, NEU markers on cards, RSS/Atom, hosted newsletter, ntfy on
   the own server (`ntfy.home.freaxnx01.ch`) (2026-12-12).
 - Posts in DE and EN.
@@ -135,18 +135,32 @@ the newsletter starts with a **German** list. English readers get the English ne
 and `feed.en.xml`; an English list is added only if the chosen provider allows two lists
 for free. The English news page says so honestly (feed yes, mail German only).
 
-### Newsletter (hosted cloud service)
+### Newsletter (own weekly digest, sent through Brevo)
 
-- A hosted service sends a **weekly digest** (maintainer, 2026-12-12): at most one mail
-  per week with all feed entries added since the last one (RSS-to-email digest), German
-  list first; English list only if the service supports two lists on the free plan.
-- Sign-up form on the news page (the service's embed or a plain form POST), double
-  opt-in, unsubscribe link in every mail.
-- Privacy notice on the hub: newsletter provider, its server location, what is stored,
-  how to unsubscribe. The hub has no privacy page yet; add one (`/privacy/`) and link it
-  from the footer and the form.
-- Provider: **open, the maintainer chooses** (see "Open"). No subscriber data in the repo.
-  The newsletter is the **last step** of the plan; everything else ships without it.
+Decided by the maintainer on 2026-12-12, after a vendor check: no provider offered a free
+weekly RSS digest with EU servers. So the hub builds the digest itself and only the
+sending and the subscriber list live at **Brevo** (France, free plan).
+
+- **Weekly digest:** a scheduled GitHub Actions workflow (Sunday 18:00 Europe/Zurich)
+  runs `scripts/news_digest.py`. It takes the posts whose `date` lies in the 7 days up to
+  the run date; none → no mail. Otherwise it builds one German HTML mail (title, text with
+  bold, first image, "Jetzt spielen" link, link to `/news/#<id>` per post) and sends it as
+  a Brevo campaign: `POST https://api.brevo.com/v3/emailCampaigns` (name, sender,
+  subject, htmlContent, `recipients.listIds`), then
+  `POST /v3/emailCampaigns/{id}/sendNow`. Auth: header `api-key`.
+- **Sender:** `freax.games <news@freax.games>`; the domain is authenticated at Brevo
+  (SPF/DKIM via Cloudflare DNS, maintainer step).
+- **Unsubscribe:** every mail contains Brevo's `{{ unsubscribe }}` link.
+- **List:** one German list; its id and the API key are repo secrets `BREVO_LIST_ID`,
+  `BREVO_API_KEY`. No subscriber data in the repo.
+- **Sign-up:** Brevo's double-opt-in form, embedded on the news page as an iframe; its
+  URL is one constant (`NEWSLETTER_FORM` in `news/news.js`); empty → the box is hidden.
+- **Privacy page** `/privacy/` (DE/EN), linked from the hub footer and the form: Brevo
+  (Sendinblue SAS, France) stores e-mail address and sign-up time, double opt-in,
+  unsubscribe in every mail; ntfy runs on the maintainer's own server in Switzerland and
+  stores no personal data; the hub sets no cookies.
+- The workflow also runs on `workflow_dispatch` with a `dry_run` input (default true):
+  dry run prints the mail and sends nothing.
 
 ### ntfy
 
@@ -218,11 +232,8 @@ the next post after launch.
 
 ## Open (maintainer)
 
-- Newsletter provider. Before the newsletter step, Claude compares Buttondown (US,
-  RSS-to-email confirmed), CleverReach (DE, free up to 250 recipients), Brevo (FR, free
-  300 mails/day) and Get a Newsletter (SE) on their current pages: weekly RSS digest on
-  the free plan, EU servers, embeddable double-opt-in form. The maintainer picks from
-  1–2 proposals.
+- Brevo account, free plan: confirm that API sending works on it (the vendor pages
+  could not be read on 2026-12-12).
 
 ## Left to the builder
 
