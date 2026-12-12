@@ -43,7 +43,7 @@ TEXT = {
     "more": "Mehr lesen",
     "subject_one": "Neu auf freax.games: {title}",
     "subject_many": "Neu auf freax.games: {count} Neuigkeiten",
-    "footer": "Du bekommst diese Mail, weil du den Newsletter von freax.games "
+    "footer": "Du bekommst diese Mail, weil Du den Newsletter von freax.games "
               "abonniert hast.",
     "unsubscribe": "Abmelden",
     "privacy": "Datenschutz",

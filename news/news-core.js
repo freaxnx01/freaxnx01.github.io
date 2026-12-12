@@ -43,7 +43,7 @@
       mailTitle: "Newsletter per E-Mail",
       mailText: "Einmal pro Woche eine kurze Mail mit den Neuigkeiten — und nur dann, " +
         "wenn es welche gab. Nach der Anmeldung kommt eine Bestätigungsmail; " +
-        "abmelden kannst du in jeder Mail mit einem Klick.",
+        "abmelden kannst Du in jeder Mail mit einem Klick.",
       mailFrame: "Newsletter-Anmeldung",
       mailPrivacy: "Datenschutz",
     },
