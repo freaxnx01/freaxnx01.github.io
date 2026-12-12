@@ -34,6 +34,12 @@
       back: "← Alle Spiele",
       intro: "Was es Neues gibt in den Spielen auf freax.games — kurz und ohne Fachchinesisch.",
       badge: "NEU",
+      notifyTitle: "Push aufs Handy",
+      notifyText: "Mit der ntfy-App (Android, iOS): den eigenen Server eintragen, " +
+        "das Topic abonnieren — dann kommt zu jedem neuen Beitrag eine Meldung. " +
+        "Kein Konto nötig, Mitlesen geht ohne Anmeldung.",
+      notifyServer: "Server",
+      notifyTopic: "Topic",
     },
     en: {
       play: "Play it",
@@ -44,6 +50,12 @@
       back: "← All games",
       intro: "What is new across the games on freax.games — short notes, no jargon.",
       badge: "NEW",
+      notifyTitle: "Push to your phone",
+      notifyText: "With the ntfy app (Android, iOS): add the server below, subscribe to " +
+        "the topic — you then get a notification for every new post. No account needed, " +
+        "reading the topic works without signing in.",
+      notifyServer: "Server",
+      notifyTopic: "Topic",
     },
   };
 

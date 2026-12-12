@@ -8,8 +8,15 @@
   if (!core || !list) return;
 
   var LANG_KEY = "gg-news-lang";
-  var intro = document.querySelector("[data-news-intro]");
-  var back = document.querySelector("[data-news-back]");
+  // Header, subscribe box and the like: one data attribute per string in news-core.js.
+  var TEXTS = {
+    "[data-news-intro]": "intro",
+    "[data-news-back]": "back",
+    "[data-news-notify-title]": "notifyTitle",
+    "[data-news-notify-text]": "notifyText",
+    "[data-news-notify-server]": "notifyServer",
+    "[data-news-notify-topic]": "notifyTopic",
+  };
   var buttons = { de: document.getElementById("news-lang-de"),
                   en: document.getElementById("news-lang-en") };
 
@@ -76,8 +83,11 @@
 
   function render() {
     var text = core.strings(lang);
-    if (intro) intro.textContent = text.intro;
-    if (back) back.textContent = text.back;
+    Object.keys(TEXTS).forEach(function (selector) {
+      var el = document.querySelector(selector);
+      if (el) el.textContent = text[TEXTS[selector]];
+    });
+    document.documentElement.setAttribute("lang", lang);
     Object.keys(buttons).forEach(function (code) {
       if (buttons[code]) {
         buttons[code].setAttribute("aria-pressed", String(code === lang));

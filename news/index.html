@@ -39,6 +39,19 @@
 
     <!-- Filled by news.js from news/posts.json; one line of text when that fails. -->
     <section class="news-list" id="news-list" aria-live="polite"></section>
+
+    <!-- ntfy push: the topic is readable without an account; news.js fills the text. -->
+    <section class="news-subscribe" id="news-subscribe" aria-labelledby="news-subscribe-title">
+      <h2 class="news-subscribe__title" id="news-subscribe-title" data-news-notify-title></h2>
+      <p class="news-subscribe__text" data-news-notify-text></p>
+      <dl class="news-subscribe__fields">
+        <dt data-news-notify-server></dt>
+        <dd><code>https://ntfy.home.freaxnx01.ch</code></dd>
+        <dt data-news-notify-topic></dt>
+        <dd><code>freax-games</code></dd>
+      </dl>
+      <p class="news-subscribe__app"><a href="https://ntfy.sh/" target="_blank" rel="noopener">ntfy.sh</a></p>
+    </section>
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">

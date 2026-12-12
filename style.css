@@ -697,6 +697,54 @@ body {
 }
 .news-post__play:hover { filter: brightness(1.1); }
 
+/* How to subscribe to the ntfy push */
+.news-subscribe {
+  margin: 2.5rem 0 0;
+  padding: 1.1rem 1.25rem 1.3rem;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+}
+
+.news-subscribe__title {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin: 0 0 0.6rem;
+}
+
+.news-subscribe__text {
+  color: var(--text-dim);
+  margin: 0 0 0.8rem;
+  max-width: 70ch;
+}
+
+.news-subscribe__fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 0.9rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.88rem;
+}
+.news-subscribe__fields dt {
+  font-family: var(--mono);
+  color: var(--text-dim);
+}
+.news-subscribe__fields dd { margin: 0; }
+.news-subscribe__fields code {
+  font-family: var(--mono);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1rem 0.4rem;
+  word-break: break-all;
+}
+
+.news-subscribe__app { margin: 0; font-size: 0.85rem; }
+.news-subscribe__app a { color: var(--accent); text-decoration: none; }
+.news-subscribe__app a:hover { text-decoration: underline; }
+
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
   .card:hover { transform: none; }
