@@ -21,3 +21,9 @@ jobs:
       runner-labels: '["ubuntu-latest"]'
       default-model: claude-sonnet-5
       pipeline-ref: v2
+      # Job cap, kept above claude-timeout-minutes so the agent is stopped first and
+      # the run still reports a result.
+      timeout-minutes: 80
+      # The agent's own wall-clock cap (upstream default 10). #58 (hub news, 5 tasks)
+      # was cut off at 10:00 after Task 1. Same values as game-wipfelkratzer.
+      claude-timeout-minutes: 70
