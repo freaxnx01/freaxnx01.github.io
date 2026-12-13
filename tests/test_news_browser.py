@@ -351,13 +351,13 @@ def test_hub_header_links_to_the_news_page_and_the_feeds(browser, base):
 def test_subscribe_box_names_the_ntfy_server_and_topic(browser, base):
     page, _ = open_news(browser, base, locale="de-CH")
     box = page.locator("#news-subscribe")
-    assert "https://ntfy.home.freaxnx01.ch" in box.inner_text()
+    assert "https://ntfy.freax.games" in box.inner_text()
     assert "freax-games" in box.inner_text()
     assert "ntfy" in box.inner_text().lower()
     de = box.inner_text()
     page.click("#news-lang-en")
     assert box.inner_text() != de, "the subscribe text follows the language toggle"
-    assert "https://ntfy.home.freaxnx01.ch" in box.inner_text()
+    assert "https://ntfy.freax.games" in box.inner_text()
     assert "freax-games" in box.inner_text()
     page.close()
 

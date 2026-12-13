@@ -60,7 +60,7 @@ Maintainer picked **B** (2026-12-12).
 - Audience friends and family, highlights only (2026-12-12).
 - Newsletter as a weekly digest; own digest workflow, sending through Brevo, sender `news@freax.games` (2026-12-12).
 - Channels: hub news area, NEU markers on cards, RSS/Atom, hosted newsletter, ntfy on
-  the own server (`ntfy.home.freaxnx01.ch`) (2026-12-12).
+  the own server (`ntfy.freax.games`) (2026-12-12).
 - Posts in DE and EN.
 - Screenshots and, where it fits, a YouTube link per post.
 - A click on a post leads as directly as possible into the game's mode.
@@ -164,8 +164,8 @@ sending and the subscriber list live at **Brevo** (France, free plan).
 
 ### ntfy
 
-- Topic `freax-games` on `ntfy.home.freaxnx01.ch`, ACL: anonymous **read-only**,
-  publish only with a token (server default stays `deny-all`). Maintainer step on CT 134.
+- Topic `freax-games` on `ntfy.freax.games`, ACL: anonymous **read-only**,
+  publish only with a token (server default stays `deny-all`). Maintainer step on the ntfy server.
 - A GitHub Actions workflow in the hub repo runs on push to `master` when `posts.json`
   changes: for each post id not yet announced, `POST` to the topic with title, short
   text, click URL `/news/#<id>`, and the first image as attachment URL.
@@ -174,7 +174,7 @@ sending and the subscriber list live at **Brevo** (France, free plan).
   only new ids are sent (a reworded post is not re-sent). It waits for the Pages deploy
   of that commit before sending, so the click target exists.
 - The news page explains how to subscribe (ntfy app → server
-  `https://ntfy.home.freaxnx01.ch` → topic `freax-games`).
+  `https://ntfy.freax.games` → topic `freax-games`).
 
 ### Drafting posts (curation)
 

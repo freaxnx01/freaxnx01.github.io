@@ -20,7 +20,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-SERVER = "https://ntfy.home.freaxnx01.ch/"
+SERVER = "https://ntfy.freax.games/"
 TOPIC = "freax-games"
 SITE = "https://freax.games"
 TAGS = ["video_game"]

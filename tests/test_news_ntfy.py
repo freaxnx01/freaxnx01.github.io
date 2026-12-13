@@ -141,7 +141,7 @@ def test_cli_posts_every_new_id_with_the_token(tmp_path, monkeypatch, capsys):
     assert code == 0
     assert [s[2]["title"] for s in sent] == ["Buchs, Buchs oder Buchs?", "Turnier"]
     url, headers, _ = sent[0]
-    assert url == "https://ntfy.home.freaxnx01.ch/"
+    assert url == "https://ntfy.freax.games/"
     assert headers["Authorization"] == "Bearer secret-token"
     assert headers["Content-type"] == "application/json"
 
