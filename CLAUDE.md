@@ -41,12 +41,11 @@ strip render it client-side. `python3 scripts/news_candidates.py` lists changelo
 entries worth a post. Highlights only, family tone — never commit messages, and the
 **maintainer approves every post** before it is pushed. A post's `play` link deep-links
 into the game, convention `?go=<id>` (same ids as the testhub items).
-`scripts/news_ntfy.py` pushes genuinely new post ids to ntfy (topic `freax-games`).
 
 `scripts/news_digest.py` builds one German mail from the posts of the last 7 days and
 sends it as a Brevo campaign (`BREVO_API_KEY`, `BREVO_LIST_ID`); `--dry-run` only
 prints it. The sign-up box on `/news/` appears once `NEWSLETTER_FORM` in
-`news/news.js` holds the Brevo form URL. Both channels and the hosting are explained
+`news/news.js` holds the Brevo form URL. The newsletter and the hosting are explained
 on `/privacy/` (DE + EN) — keep that page in step with what we actually use.
 
 ## YouTube

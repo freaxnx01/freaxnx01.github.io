@@ -34,12 +34,6 @@
       back: "← Alle Spiele",
       intro: "Was es Neues gibt in den Spielen auf freax.games — kurz und ohne Fachchinesisch.",
       badge: "NEU",
-      notifyTitle: "Push aufs Handy",
-      notifyText: "Mit der ntfy-App (Android, iOS): den eigenen Server eintragen, " +
-        "das Topic abonnieren — dann kommt zu jedem neuen Beitrag eine Meldung. " +
-        "Kein Konto nötig, Mitlesen geht ohne Anmeldung.",
-      notifyServer: "Server",
-      notifyTopic: "Topic",
       mailTitle: "Newsletter per E-Mail",
       mailText: "Einmal pro Woche eine kurze Mail mit den Neuigkeiten — und nur dann, " +
         "wenn es welche gab. Nach der Anmeldung kommt eine Bestätigungsmail; " +
@@ -56,12 +50,6 @@
       back: "← All games",
       intro: "What is new across the games on freax.games — short notes, no jargon.",
       badge: "NEW",
-      notifyTitle: "Push to your phone",
-      notifyText: "With the ntfy app (Android, iOS): add the server below, subscribe to " +
-        "the topic — you then get a notification for every new post. No account needed, " +
-        "reading the topic works without signing in.",
-      notifyServer: "Server",
-      notifyTopic: "Topic",
       mailTitle: "Newsletter by e-mail",
       mailText: "One short mail a week with what is new — and only when there was " +
         "something. You get a confirmation mail after signing up, and every mail has " +

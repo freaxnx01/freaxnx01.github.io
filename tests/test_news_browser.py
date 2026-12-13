@@ -346,22 +346,6 @@ def test_hub_header_links_to_the_news_page_and_the_feeds(browser, base):
     page.close()
 
 
-# --- Task 4: how to subscribe to the ntfy push ---
-
-def test_subscribe_box_names_the_ntfy_server_and_topic(browser, base):
-    page, _ = open_news(browser, base, locale="de-CH")
-    box = page.locator("#news-subscribe")
-    assert "https://ntfy.freax.games" in box.inner_text()
-    assert "freax-games" in box.inner_text()
-    assert "ntfy" in box.inner_text().lower()
-    de = box.inner_text()
-    page.click("#news-lang-en")
-    assert box.inner_text() != de, "the subscribe text follows the language toggle"
-    assert "https://ntfy.freax.games" in box.inner_text()
-    assert "freax-games" in box.inner_text()
-    page.close()
-
-
 # --- Task 7: newsletter sign-up box and the privacy page ---
 
 def test_newsletter_box_hidden_while_no_form_url_is_set(browser, base):
@@ -416,10 +400,9 @@ def test_privacy_page_names_the_processors_in_both_languages(browser, base):
     assert page.get_attribute("#privacy-en", "lang") == "en"
     for text in (de, en):
         assert "Brevo" in text
-        assert "ntfy" in text
+        assert "ntfy" not in text, "ntfy is no news channel any more"
         assert "news@freax.games" in text or "freax.games" in text
     assert "Frankreich" in de and "France" in en
-    assert "Schweiz" in de and "Switzerland" in en
     assert "Double-Opt-in" in de or "Double Opt-in" in de
     assert page.get_attribute(".news-links a[href='/']", "href") == "/"
     page.close()

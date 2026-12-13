@@ -15,10 +15,6 @@
   var TEXTS = {
     "[data-news-intro]": "intro",
     "[data-news-back]": "back",
-    "[data-news-notify-title]": "notifyTitle",
-    "[data-news-notify-text]": "notifyText",
-    "[data-news-notify-server]": "notifyServer",
-    "[data-news-notify-topic]": "notifyTopic",
     "[data-news-mail-title]": "mailTitle",
     "[data-news-mail-text]": "mailText",
     "[data-news-mail-privacy]": "mailPrivacy",

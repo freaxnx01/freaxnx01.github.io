@@ -5,7 +5,7 @@
     python3 scripts/news_digest.py               # build and send this week's digest
 
 The digest holds the posts of the seven days up to --today (default: today); no posts
-in that window means no mail at all. The mail is German, like the ntfy push — only the
+in that window means no mail at all. The mail is German — only the
 hub pages are bilingual. Sending and the subscriber list live at Brevo (France); the
 API key and the list id come from the environment (BREVO_API_KEY, BREVO_LIST_ID), never
 from the repo.

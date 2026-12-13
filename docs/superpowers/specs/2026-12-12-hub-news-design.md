@@ -162,19 +162,13 @@ sending and the subscriber list live at **Brevo** (France, free plan).
 - The workflow also runs on `workflow_dispatch` with a `dry_run` input (default true):
   dry run prints the mail and sends nothing.
 
-### ntfy
+### ntfy (dropped, 2026-12-13)
 
-- Topic `freax-games` on `ntfy.freax.games`, ACL: anonymous **read-only**,
-  publish only with a token (server default stays `deny-all`). Maintainer step on the ntfy server.
-- A GitHub Actions workflow in the hub repo runs on push to `master` when `posts.json`
-  changes: for each post id not yet announced, `POST` to the topic with title, short
-  text, click URL `/news/#<id>`, and the first image as attachment URL.
-  Token in repo secret `NTFY_TOKEN`.
-- Already-announced ids: the workflow compares `posts.json` with the previous commit;
-  only new ids are sent (a reworded post is not re-sent). It waits for the Pages deploy
-  of that commit before sending, so the click target exists.
-- The news page explains how to subscribe (ntfy app → server
-  `https://ntfy.freax.games` → topic `freax-games`).
+Dropped by the maintainer on 2026-12-13: for friends and family a push channel that needs
+the ntfy app plus a custom server address is too much friction for one or two posts a
+month, and it advertised a home server. The newsletter and RSS cover the audience.
+Script, workflow, subscribe box and the privacy paragraph were removed; the topic and the
+`NTFY_TOKEN` secret are not needed.
 
 ### Drafting posts (curation)
 
