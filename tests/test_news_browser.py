@@ -405,4 +405,10 @@ def test_privacy_page_names_the_processors_in_both_languages(browser, base):
     assert "Frankreich" in de and "France" in en
     assert "Double-Opt-in" in de or "Double Opt-in" in de
     assert page.get_attribute(".news-links a[href='/']", "href") == "/"
+    # Gallery videos (#64): YouTube is named and loads only after a click.
+    for text in (de, en):
+        assert "YouTube" in text
+        assert "youtube-nocookie.com" in text
+    assert "erst" in de and "Klick" in de
+    assert "only after" in en
     page.close()

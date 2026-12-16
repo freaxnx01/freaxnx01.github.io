@@ -54,6 +54,20 @@ prints it. The sign-up box on `/news/` appears once `NEWSLETTER_FORM` in
 `news/news.js` holds the Brevo form URL. The newsletter and the hosting are explained
 on `/privacy/` (DE + EN) — keep that page in step with what we actually use.
 
+## Gallery
+
+A card's thumbnail opens the lightbox as a gallery (arrows, thumbnail strip, counter):
+`gallery/gallery.json` maps the card slug (the `x` of `assets/game-x-icon.png`) to the
+extra items, the card's own screenshot is always item 1. Images live in
+`gallery/<slug>/` as webp, about 1280 px wide (`{"type":"image","src","caption"}`); a
+video is `{"type":"video","youtube":"<id>","poster","caption"}` — the `poster` is a file
+in this repo and mandatory, because YouTube's own thumbnail would already contact Google.
+The `youtube-nocookie.com` iframe is created only on a click on the play button and is
+removed again on next/previous/close; `/privacy/` explains that. A card without an entry
+opens as a single image, and a broken `gallery.json` changes nothing. Cards with a
+gallery show a `🖼 N` tag. Screenshots of WebGPU prototypes come from a maintainer
+session (GPU browser), like the hub screenshots.
+
 ## YouTube
 
 One channel for all games, one playlist per game (#35):
