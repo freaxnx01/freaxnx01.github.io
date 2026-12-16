@@ -1,0 +1,39 @@
+{
+  "rhyflitzer-zuerich": [
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer-zuerich/hover-altstadt.webp",
+      "caption": "Hovering over the Altstadt: the view reaches the Uetliberg"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer-zuerich/hover-rooftops.webp",
+      "caption": "Roofs of the Altstadt from the helicopter"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer-zuerich/limmatquai.webp",
+      "caption": "Limmatquai on the Limmat"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer-zuerich/landmark-prime-tower.webp",
+      "caption": "Prime Tower"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer-zuerich/landmark-landesmuseum.webp",
+      "caption": "Landesmuseum and Platzspitz"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer-zuerich/landmark-hauptbahnhof.webp",
+      "caption": "Hauptbahnhof and the Limmat"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer-zuerich/view-zurichsee.webp",
+      "caption": "Zürichsee from the Opernhaus"
+    }
+  ]
+}
