@@ -67,6 +67,29 @@ def test_beta_card_is_fourth_in_featured(page):
     assert fourth.locator(".badge--beta").count() == 1
 
 
+def test_four_featured_cards_form_a_two_by_two_grid(browser, base_url):
+    page = browser.new_page(viewport={"width": 1280, "height": 900})
+    page.goto(f"{base_url}/index.html")
+    page.wait_for_selector("#featured .card")
+    cols = page.eval_on_selector(
+        "#featured .featured__grid", "el => getComputedStyle(el).gridTemplateColumns")
+    assert len(cols.split()) == 2, cols
+    tops = page.eval_on_selector_all(
+        "#featured .card", "els => els.map(e => Math.round(e.getBoundingClientRect().top))")
+    assert tops[0] == tops[1] and tops[2] == tops[3] and tops[2] > tops[0], tops
+    page.close()
+
+
+def test_phone_featured_stays_one_swipeable_row(browser, base_url):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.goto(f"{base_url}/index.html")
+    page.wait_for_selector("#featured .card")
+    tops = page.eval_on_selector_all(
+        "#featured .card", "els => els.map(e => Math.round(e.getBoundingClientRect().top))")
+    assert len(set(tops)) == 1, tops
+    page.close()
+
+
 def test_rhyflitzer_card_links_the_prototype(page):
     card = page.locator(".hub__grid .card", has=page.locator(
         ".card__title", has_text="Rhyflitzer – Map Madness"))
