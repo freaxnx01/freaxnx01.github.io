@@ -73,9 +73,12 @@
   }
 
   // WIP games are hidden under every other primary mode and shown only
-  // when "Under construction" itself is the active filter.
-  function matches(modes, cardCategory, title, cardKids, cardWip, cardRetro, cardInspired, cardMobile) {
+  // when "Under construction" itself is the active filter. Beta prototypes
+  // show under "All" and the mode filters (always last, see sortCards) and
+  // are the only cards left under "Beta & Prototypes"; a beta card is never WIP.
+  function matches(modes, cardCategory, title, cardKids, cardWip, cardRetro, cardInspired, cardMobile, cardBeta) {
     var common = matchesCategory(cardCategory) && matchesSearch(title) && matchesKids(cardKids) && matchesMobile(cardMobile) && matchesRetro(cardRetro) && matchesInspired(cardInspired);
+    if (primary === "beta") return cardBeta && common;
     if (primary === "wip") return cardWip && common;
     if (cardWip) return false;
     return matchesMode(modes) && common;
@@ -83,6 +86,7 @@
 
   function apply() {
     var visible = 0;
+    var visiblePlayable = 0; // visible non-beta cards: what 🎲 Random may pick
     cards.forEach(function (card) {
       var modes = (card.getAttribute("data-modes") || "").split(/\s+/);
       var cardCategory = card.getAttribute("data-category") || "";
@@ -93,9 +97,11 @@
       var cardRetro = card.hasAttribute("data-retro");
       var cardInspired = card.hasAttribute("data-original-title");
       var cardMobile = card.hasAttribute("data-mobile");
-      var show = matches(modes, cardCategory, title, cardKids, cardWip, cardRetro, cardInspired, cardMobile);
+      var cardBeta = card.hasAttribute("data-beta");
+      var show = matches(modes, cardCategory, title, cardKids, cardWip, cardRetro, cardInspired, cardMobile, cardBeta);
       if (show) {
         visible++;
+        if (!cardBeta) visiblePlayable++;
         card.classList.remove("card--hidden");
         // Re-trigger the enter animation.
         card.classList.remove("card--enter");
@@ -113,7 +119,7 @@
           : "Showing " + visible + " of " + cards.length + " games";
     }
     if (randomBtn) {
-      randomBtn.disabled = visible === 0;
+      randomBtn.disabled = visiblePlayable === 0;
     }
     // Featured shows only on the unfiltered view, so search results start at the top.
     if (featured && featured.querySelector(".card")) {
@@ -223,8 +229,9 @@
 
   if (randomBtn) {
     randomBtn.addEventListener("click", function () {
+      // 🎲 Random is meant to land on a game, so beta prototypes are skipped.
       var visibleCards = cards.filter(function (c) {
-        return !c.classList.contains("card--hidden");
+        return !c.classList.contains("card--hidden") && !c.hasAttribute("data-beta");
       });
       if (visibleCards.length === 0) return;
       var pick = visibleCards[Math.floor(Math.random() * visibleCards.length)];
@@ -250,7 +257,11 @@
     } else {
       ordered = originalOrder;
     }
-    ordered.forEach(function (card) {
+    // Beta prototypes always come after the regular cards, in every sort order
+    // (the newest card may well be a prototype). Stable within each group.
+    var regular = ordered.filter(function (c) { return !c.hasAttribute("data-beta"); });
+    var beta = ordered.filter(function (c) { return c.hasAttribute("data-beta"); });
+    regular.concat(beta).forEach(function (card) {
       grid.appendChild(card);
     });
   }

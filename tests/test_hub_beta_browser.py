@@ -79,3 +79,69 @@ def test_short_link_stub_for_the_prototype():
     stub = ROOT / "rhyflitzer-zuerich" / "index.html"
     assert stub.exists()
     assert POC_URL in stub.read_text()
+
+
+def visible_titles(page):
+    """Titles of the grid cards that are not hidden, in DOM order."""
+    return page.evaluate(
+        """() => Array.from(document.querySelectorAll('.hub__grid .card'))
+             .filter(c => !c.classList.contains('card--hidden'))
+             .map(c => c.querySelector('.card__title').textContent.trim())""")
+
+
+def beta_titles(page):
+    return page.evaluate(
+        """() => Array.from(document.querySelectorAll('.hub__grid .card[data-beta]'))
+             .map(c => c.querySelector('.card__title').textContent.trim())""")
+
+
+def set_sort(page, value):
+    page.select_option("#sort-select", value)
+
+
+def test_beta_filter_shows_only_beta_cards(page):
+    beta_btn = page.locator('[data-filter="beta"]')
+    assert beta_btn.inner_text().strip() == "🧪 Beta & Prototypes"
+    # Sits right after the "Under construction" button.
+    assert page.evaluate(
+        """() => document.querySelector('[data-filter="wip"]').nextElementSibling
+             .getAttribute('data-filter')""") == "beta"
+    beta_btn.click()
+    assert visible_titles(page) == beta_titles(page)
+    assert page.locator("#featured").is_hidden()
+
+
+def test_wip_filter_shows_no_beta_card(page):
+    page.locator('[data-filter="wip"]').click()
+    visible = visible_titles(page)
+    assert visible, "the WIP filter still shows the games under construction"
+    assert not set(visible) & set(beta_titles(page))
+
+
+def test_beta_card_is_last_under_all_in_both_sorts(page):
+    for value in ("newest", "az", "newest"):
+        set_sort(page, value)
+        assert visible_titles(page)[-1] == BETA_TITLE, f"sort={value}"
+
+
+def test_single_player_shows_beta_last(page):
+    page.locator('[data-filter="solo"]').click()
+    visible = visible_titles(page)
+    assert BETA_TITLE in visible
+    assert visible[-1] == BETA_TITLE
+
+
+def test_random_never_picks_beta(browser, base_url):
+    page = browser.new_page()
+    page.add_init_script(
+        "window.__opened = []; window.open = (url) => { window.__opened.push(url); };")
+    page.goto(f"{base_url}/index.html")
+    page.wait_for_selector(".hub__grid .card")
+    try:
+        for _ in range(40):
+            page.locator("#random-game-btn").click()
+        assert POC_URL not in page.evaluate("() => window.__opened")
+        page.locator('[data-filter="beta"]').click()
+        assert page.locator("#random-game-btn").is_disabled()
+    finally:
+        page.close()
