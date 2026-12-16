@@ -27,6 +27,12 @@ The **Featured** row above the filters shows copies of the cards marked
 `data-featured="1|2|3"` (the number is the order); `featured.js` builds it, and it
 hides while a search or filter is active. Change the picks by moving the attribute.
 
+Playable **prototypes** get a normal card marked `data-beta="true"`, with the `🧪 Beta`
+badge and a `.card__note` line saying what is still missing. `filter.js` has the
+„🧪 Beta & Prototypes“ filter, keeps beta cards last in every sort order and leaves them
+out of 🎲 Random. Pure tech demos get no card. Screenshots of WebGPU prototypes come
+from a maintainer session (GPU browser) — the pipeline cannot render them.
+
 Cards of mobile-ready games carry `data-mobile="true"`:
 `filter.js` adds the 📱 MOBILE tag and the „📱 Mobile only“ filter uses it. A game is
 mobile-ready only when all four points in `docs/mobile-readiness.md` are met (touch,
