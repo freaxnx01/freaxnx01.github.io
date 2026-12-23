@@ -16,6 +16,9 @@ POC_URL = "https://rhyflitzer.ch/poc/webgpu-zuerich/"
 BETA_TITLE = "Rhyflitzer Zürich (Beta)"
 BETA_NOTE = "WebGPU · Chrome/Edge recommended · no missions yet"
 
+RTS_URL = "https://rts-poc.freax.games/"
+RTS_NOTE = "Desktop with mouse · German UI · no combat yet"
+
 
 @pytest.fixture(scope="module")
 def base_url():
@@ -57,6 +60,22 @@ def test_beta_card_has_badge_note_and_play_link(page):
     assert card.locator(".card__play").get_attribute("href") == POC_URL
     assert card.locator(".card__thumb").get_attribute("src") == \
         "assets/game-rhyflitzer-zuerich-icon.png"
+
+
+def test_rts_beta_card_and_its_short_link(page):
+    card = page.locator(".hub__grid .card", has=page.locator(
+        ".card__title", has_text="Medieval RTS (Beta)"))
+    assert card.count() == 1
+    assert card.get_attribute("data-beta") == "true"
+    assert card.locator(".badge--beta").inner_text().strip() == "🧪 Beta"
+    assert card.locator(".card__note").inner_text().strip() == RTS_NOTE
+    assert card.locator(".card__play").get_attribute("href") == RTS_URL
+    assert RTS_URL in (ROOT / "rts-poc" / "index.html").read_text()
+    # the pictures are really there
+    thumb = card.locator(".card__thumb")
+    thumb.scroll_into_view_if_needed()
+    page.wait_for_function("e => e.complete && e.naturalWidth === 400", arg=thumb.element_handle())
+    assert (ROOT / thumb.get_attribute("data-full")).exists()
 
 
 def test_beta_card_is_fourth_in_featured(page):
