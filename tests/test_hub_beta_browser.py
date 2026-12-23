@@ -17,7 +17,7 @@ BETA_TITLE = "Rhyflitzer Zürich (Beta)"
 BETA_NOTE = "WebGPU · Chrome/Edge recommended · no missions yet"
 
 RTS_URL = "https://rts-poc.freax.games/"
-RTS_NOTE = "Desktop with mouse · German UI · no combat yet"
+RTS_NOTE = "Desktop with mouse · German UI · no computer opponent yet"
 
 
 @pytest.fixture(scope="module")
