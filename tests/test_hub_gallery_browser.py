@@ -232,24 +232,6 @@ def test_closing_a_video_item_removes_the_iframe(browser, base_url):
         page.close()
 
 
-def test_own_clip_starts_with_the_big_button(browser, base_url):
-    page = with_gallery(browser, base_url, json.dumps({"rhyflitzer-zuerich": [
-        {"type": "video", "src": "gallery/halberdia/animals-north.mp4", "poster": POSTER,
-         "caption": "Animals"}]}))
-    requests = []
-    page.on("request", lambda r: requests.append(r.url))
-    try:
-        page.wait_for_selector(".hub__grid .card .card__gallery-count")
-        open_card(page, ZUERICH)
-        page.locator(".lightbox__next").click()
-        assert not [u for u in requests if u.endswith(".mp4")], requests
-        page.locator(".lightbox__play").click()
-        page.wait_for_selector(".lightbox__play", state="detached")
-        assert [u for u in requests if u.endswith(".mp4")], requests
-    finally:
-        page.close()
-
-
 @pytest.mark.parametrize("body,status", [
     ("", 404),
     ("not json at all", 200),

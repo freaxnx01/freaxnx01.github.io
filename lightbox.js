@@ -91,16 +91,6 @@
       video.preload = "none";
       video.setAttribute("aria-label", item.caption || "Video");
       block.appendChild(video);
-      // Before anything is loaded a click on the picture does nothing in Chrome, so
-      // our clips get the same big button as the YouTube ones.
-      var start = document.createElement("button");
-      start.type = "button";
-      start.className = "lightbox__play";
-      start.setAttribute("aria-label", "Play video" + (item.caption ? ": " + item.caption : ""));
-      start.textContent = "▶";
-      start.addEventListener("click", function () { video.play(); video.focus(); });
-      video.addEventListener("play", function () { start.remove(); });
-      block.appendChild(start);
       return block;
     }
 
