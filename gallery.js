@@ -6,6 +6,8 @@
   "use strict";
 
   var THUMB = /^assets\/game-(.+)-icon\.png$/;
+  // A video file of our own: only below gallery/, so an entry never loads a foreign host.
+  var FILE = /^gallery\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/;
   var YT_ID = /^[A-Za-z0-9_-]{6,20}$/;
 
   // "assets/game-kit-racer-icon.png" -> "kit-racer"; anything else -> null.
@@ -20,7 +22,8 @@
 
   // One entry of gallery.json, or null when it is unusable. A video needs a
   // self-hosted poster (a YouTube thumbnail would already contact YouTube) and
-  // an id that cannot escape the embed URL.
+  // either a short mp4 of our own (src) or a YouTube id that cannot escape the
+  // embed URL.
   function item(raw) {
     if (!raw || typeof raw !== "object") return null;
     if (raw.type === "image") {
@@ -29,6 +32,9 @@
     }
     if (raw.type === "video") {
       if (!text(raw.poster)) return null;
+      if (FILE.test(text(raw.src))) {
+        return { type: "video", src: raw.src, poster: raw.poster, caption: text(raw.caption) };
+      }
       if (typeof raw.youtube !== "string" || !YT_ID.test(raw.youtube)) return null;
       return {
         type: "video",

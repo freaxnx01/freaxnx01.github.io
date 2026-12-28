@@ -61,7 +61,9 @@ A card's thumbnail opens the lightbox as a gallery (arrows, thumbnail strip, cou
 extra items, the card's own screenshot is always item 1. Images live in
 `gallery/<slug>/` as webp, about 1280 px wide (`{"type":"image","src","caption"}`); a
 video is `{"type":"video","youtube":"<id>","poster","caption"}` — the `poster` is a file
-in this repo and mandatory, because YouTube's own thumbnail would already contact Google.
+in this repo and mandatory (short clips may also be our own file:
+`{"type":"video","src":"gallery/<slug>/<file>.mp4","poster","caption"}`, H.264/AAC, 1280 px,
+at most about 7 MB, loaded only on the click), because YouTube's own thumbnail would already contact Google.
 The `youtube-nocookie.com` iframe is created only on a click on the play button and is
 removed again on next/previous/close; `/privacy/` explains that. A card without an entry
 opens as a single image, and a broken `gallery.json` changes nothing. Cards with a

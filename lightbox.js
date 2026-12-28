@@ -74,7 +74,10 @@
   function clearStage() {
     if (!stage) return;
     var block = stage.querySelector(".lightbox__video");
-    if (block) block.remove();
+    if (!block) return;
+    var film = block.querySelector("video");
+    if (film) film.pause();
+    block.remove();
   }
 
   function videoBlock(item) {
@@ -92,8 +95,21 @@
     play.className = "lightbox__play";
     play.setAttribute("aria-label", "Play video" + (item.caption ? ": " + item.caption : ""));
     play.textContent = "▶";
-    // Only this click contacts YouTube — nothing is requested before it.
+    // Only this click loads the film or contacts YouTube — nothing is requested before it.
     play.addEventListener("click", function () {
+      if (item.src) {
+        var film = document.createElement("video");
+        film.src = item.src;
+        film.poster = item.poster;
+        film.controls = true;
+        film.autoplay = true;
+        film.playsInline = true;
+        film.setAttribute("aria-label", item.caption || "Video");
+        block.innerHTML = "";
+        block.appendChild(film);
+        film.focus();
+        return;
+      }
       var frame = document.createElement("iframe");
       frame.src = gg.embedUrl(item.youtube);
       frame.title = item.caption || "Video";

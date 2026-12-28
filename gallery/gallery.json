@@ -133,6 +133,18 @@
       "type": "image",
       "src": "gallery/halberdia/deer.webp",
       "caption": "Deer at the edge of the wood"
+    },
+    {
+      "type": "video",
+      "src": "gallery/halberdia/animals-north.mp4",
+      "poster": "gallery/halberdia/animals-north.webp",
+      "caption": "Video: reindeer, foxes, lynxes and wolves in the snowy north"
+    },
+    {
+      "type": "video",
+      "src": "gallery/halberdia/animals-desert.mp4",
+      "poster": "gallery/halberdia/animals-desert.webp",
+      "caption": "Video: camels, meerkats, fennec foxes and gazelles in the desert"
     }
   ]
 }

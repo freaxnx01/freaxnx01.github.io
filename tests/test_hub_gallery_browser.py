@@ -202,6 +202,29 @@ def test_closing_a_video_item_removes_the_iframe(browser, base_url):
         page.close()
 
 
+def test_own_video_loads_only_after_the_click_and_goes_away_again(browser, base_url):
+    film = "gallery/halberdia/animals-north.mp4"
+    page = with_gallery(browser, base_url, json.dumps({"rhyflitzer-zuerich": [
+        {"type": "video", "src": film, "poster": POSTER, "caption": "Animals"}]}))
+    requests = []
+    page.on("request", lambda r: requests.append(r.url))
+    try:
+        page.wait_for_selector(".hub__grid .card .card__gallery-count")
+        open_card(page, ZUERICH)
+        page.locator(".lightbox__next").click()
+        assert page.locator("#lightbox video").count() == 0
+        assert not [u for u in requests if u.endswith(".mp4")], requests
+
+        page.locator(".lightbox__play").click()
+        assert page.locator("#lightbox video").get_attribute("src") == film
+        assert page.locator("#lightbox iframe").count() == 0
+
+        page.locator(".lightbox__close").click()
+        assert page.locator("#lightbox video").count() == 0
+    finally:
+        page.close()
+
+
 @pytest.mark.parametrize("body,status", [
     ("", 404),
     ("not json at all", 200),
