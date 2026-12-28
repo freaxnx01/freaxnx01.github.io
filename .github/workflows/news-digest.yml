@@ -32,11 +32,31 @@ jobs:
           BREVO_LIST_ID: ${{ secrets.BREVO_LIST_ID }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         run: |
+          set -o pipefail
           if [ "$DRY_RUN" = "true" ]; then
-            python3 scripts/news_digest.py --dry-run
+            python3 scripts/news_digest.py --dry-run | tee /tmp/digest.txt
+            echo "Probelauf, nichts versendet." > /tmp/digest-mode.txt
           elif [ -z "$BREVO_API_KEY" ] || [ -z "$BREVO_LIST_ID" ]; then
             echo "::notice::BREVO_API_KEY / BREVO_LIST_ID not set yet; dry run instead"
-            python3 scripts/news_digest.py --dry-run
+            python3 scripts/news_digest.py --dry-run | tee /tmp/digest.txt
+            echo "Brevo noch nicht eingerichtet, nichts versendet." > /tmp/digest-mode.txt
           else
-            python3 scripts/news_digest.py
+            python3 scripts/news_digest.py | tee /tmp/digest.txt
+            echo "" > /tmp/digest-mode.txt
           fi
+
+      - name: Push to ntfy
+        if: always()
+        env:
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          first=$(head -1 /tmp/digest.txt 2>/dev/null || true)
+          case "$first" in
+            "no posts this week") msg="Keine Posts diese Woche, kein Newsletter." ;;
+            sent\ campaign*) msg="Versendet: ${first#sent }" ;;
+            *) msg="Betreff: $first" ;;
+          esac
+          msg="$(cat /tmp/digest-mode.txt 2>/dev/null) $msg"
+          python3 scripts/ntfy_notify.py --title "Newsletter" --message "$msg" \
+            --status "${{ job.status }}" --click "$RUN_URL"

@@ -110,3 +110,15 @@ jobs:
           git commit -m "$msg"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:master
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::Pages build request failed"
+
+      - name: Push to ntfy
+        if: always()
+        env:
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          titles=$(cat /tmp/titles.txt 2>/dev/null || true)
+          if [ -n "$titles" ]; then msg="Neu: $titles"; else msg="Keine Highlights diese Woche."; fi
+          if [ "$DRY_RUN" = "true" ]; then msg="Probelauf, nichts publiziert. $msg"; fi
+          python3 scripts/ntfy_notify.py --title "News-Autopilot" --message "$msg" \
+            --status "${{ job.status }}" --click "$RUN_URL"
