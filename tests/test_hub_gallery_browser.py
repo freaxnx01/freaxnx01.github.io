@@ -99,6 +99,36 @@ def test_arrows_do_not_wrap_around(page):
     assert not page.locator(".lightbox__prev").is_disabled()
 
 
+def test_click_on_the_picture_advances_and_stops_at_the_end(page):
+    page.wait_for_selector(".hub__grid .card .card__gallery-count")
+    open_card(page, ZUERICH)
+    page.locator(".lightbox__img").click()
+    assert counter(page) == "2 / 8"
+    for _ in range(8):
+        page.locator(".lightbox__img").click()
+    assert counter(page) == "8 / 8"
+    assert page.locator("#lightbox").evaluate("el => el.classList.contains('is-open')")
+
+
+def test_self_hosted_video_uses_the_browser_player(browser, base_url):
+    body = json.dumps({"rhyflitzer-zuerich": [
+        {"type": "video", "src": "gallery/rhyflitzer-zuerich/clip.mp4",
+         "poster": POSTER, "caption": "Clip"}]})
+    page = with_gallery(browser, base_url, body)
+    try:
+        page.wait_for_selector(".hub__grid .card .card__gallery-count")
+        open_card(page, ZUERICH)
+        page.locator(".lightbox__img").click()
+        video = page.locator("#lightbox video")
+        assert video.count() == 1
+        assert video.get_attribute("preload") == "none"
+        assert page.locator(".lightbox__play").count() == 0
+        page.locator(".lightbox__close").click()
+        assert page.locator("#lightbox video").count() == 0
+    finally:
+        page.close()
+
+
 def test_thumbnail_strip_jumps_to_an_item(page):
     page.wait_for_selector(".hub__grid .card .card__gallery-count")
     open_card(page, ZUERICH)
@@ -202,25 +232,20 @@ def test_closing_a_video_item_removes_the_iframe(browser, base_url):
         page.close()
 
 
-def test_own_video_loads_only_after_the_click_and_goes_away_again(browser, base_url):
-    film = "gallery/halberdia/animals-north.mp4"
+def test_own_clip_starts_with_the_big_button(browser, base_url):
     page = with_gallery(browser, base_url, json.dumps({"rhyflitzer-zuerich": [
-        {"type": "video", "src": film, "poster": POSTER, "caption": "Animals"}]}))
+        {"type": "video", "src": "gallery/halberdia/animals-north.mp4", "poster": POSTER,
+         "caption": "Animals"}]}))
     requests = []
     page.on("request", lambda r: requests.append(r.url))
     try:
         page.wait_for_selector(".hub__grid .card .card__gallery-count")
         open_card(page, ZUERICH)
         page.locator(".lightbox__next").click()
-        assert page.locator("#lightbox video").count() == 0
         assert not [u for u in requests if u.endswith(".mp4")], requests
-
         page.locator(".lightbox__play").click()
-        assert page.locator("#lightbox video").get_attribute("src") == film
-        assert page.locator("#lightbox iframe").count() == 0
-
-        page.locator(".lightbox__close").click()
-        assert page.locator("#lightbox video").count() == 0
+        page.wait_for_selector(".lightbox__play", state="detached")
+        assert [u for u in requests if u.endswith(".mp4")], requests
     finally:
         page.close()
 

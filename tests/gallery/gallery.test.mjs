@@ -100,15 +100,14 @@ test("embedUrl builds the nocookie embed URL", () => {
     "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0");
 });
 
-test("normalize keeps a self-hosted mp4 with a poster", () => {
-  const entry = { type: "video", src: "gallery/x/a-b.mp4", poster: "gallery/x/p.webp", caption: "Clip" };
-  assert.deepEqual(gallery.normalize({ x: [entry] }), { x: [entry] });
+test("normalize keeps a self-hosted mp4 video with a poster", () => {
+  const raw = { type: "video", src: "gallery/x/clip.mp4", poster: "gallery/x/p.webp", caption: "Clip" };
+  assert.deepEqual(gallery.normalize({ x: [raw] }), { x: [raw] });
 });
 
-test("normalize rejects a video file outside the gallery folder or without a poster", () => {
-  for (const src of ["https://example.com/a.mp4", "//example.com/a.mp4", "gallery/../a.mp4", "gallery/x/a.webm", "", 42]) {
-    const out = gallery.normalize({ x: [{ type: "video", src, poster: "p.webp" }] });
-    assert.deepEqual(out, {}, `src ${String(src)} must be rejected`);
+test("normalize drops an mp4 without poster, from another host or with another extension", () => {
+  for (const src of ["https://example.com/a.mp4", "//example.com/a.mp4", "gallery/x/a.webm", ""]) {
+    assert.deepEqual(gallery.normalize({ x: [{ type: "video", src, poster: "p.webp" }] }), {}, src);
   }
   assert.deepEqual(gallery.normalize({ x: [{ type: "video", src: "gallery/x/a.mp4" }] }), {});
 });

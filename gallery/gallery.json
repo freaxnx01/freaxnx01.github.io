@@ -24,6 +24,42 @@
       "type": "image",
       "src": "gallery/rhyflitzer/dsm-sisseln.webp",
       "caption": "DSM Sisseln and its chimney"
+    },
+    {
+      "type": "video",
+      "youtube": "dWC_V5oZdoc",
+      "poster": "gallery/rhyflitzer/video-intro.webp",
+      "caption": "The intro, the Hochrhein in 19 scenes"
+    },
+    {
+      "type": "video",
+      "youtube": "tGSdWUjFgFU",
+      "poster": "gallery/rhyflitzer/video-airborne.webp",
+      "caption": "Airborne! Top Gun in the Fricktal"
+    },
+    {
+      "type": "video",
+      "youtube": "JAI4cvrTglc",
+      "poster": "gallery/rhyflitzer/video-holzbruecke.webp",
+      "caption": "Across the Holzbrücke to Bad Säckingen"
+    },
+    {
+      "type": "video",
+      "youtube": "sh_DcCy2ejU",
+      "poster": "gallery/rhyflitzer/video-helikopter.webp",
+      "caption": "Helicopter flight over the Fricktal"
+    },
+    {
+      "type": "video",
+      "youtube": "rRGNqQTOFIQ",
+      "poster": "gallery/rhyflitzer/video-plattform.webp",
+      "caption": "Plattform Sisslerfeld at sunset"
+    },
+    {
+      "type": "video",
+      "youtube": "AcINjjuaZyQ",
+      "poster": "gallery/rhyflitzer/video-tumbler.webp",
+      "caption": "Rhy Tumbler"
     }
   ],
   "rhyflitzer-zuerich": [

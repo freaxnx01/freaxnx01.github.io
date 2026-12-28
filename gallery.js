@@ -6,9 +6,9 @@
   "use strict";
 
   var THUMB = /^assets\/game-(.+)-icon\.png$/;
-  // A video file of our own: only below gallery/, so an entry never loads a foreign host.
-  var FILE = /^gallery\/[a-z0-9-]+\/[a-z0-9-]+\.mp4$/;
   var YT_ID = /^[A-Za-z0-9_-]{6,20}$/;
+  // A video file of this repo: relative path only, so it never contacts another host.
+  var MP4 = /^gallery\/[A-Za-z0-9_\/-]+\.mp4$/;
 
   // "assets/game-kit-racer-icon.png" -> "kit-racer"; anything else -> null.
   function slugOf(src) {
@@ -22,8 +22,7 @@
 
   // One entry of gallery.json, or null when it is unusable. A video needs a
   // self-hosted poster (a YouTube thumbnail would already contact YouTube) and
-  // either a short mp4 of our own (src) or a YouTube id that cannot escape the
-  // embed URL.
+  // an id that cannot escape the embed URL.
   function item(raw) {
     if (!raw || typeof raw !== "object") return null;
     if (raw.type === "image") {
@@ -32,7 +31,8 @@
     }
     if (raw.type === "video") {
       if (!text(raw.poster)) return null;
-      if (FILE.test(text(raw.src))) {
+      if (raw.src !== undefined) {
+        if (!MP4.test(text(raw.src))) return null;
         return { type: "video", src: raw.src, poster: raw.poster, caption: text(raw.caption) };
       }
       if (typeof raw.youtube !== "string" || !YT_ID.test(raw.youtube)) return null;

@@ -447,6 +447,8 @@ body {
   border: 1px solid var(--border);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
+.lightbox__img--next,
+.lightbox__poster { cursor: pointer; }
 .lightbox__caption {
   max-width: 92vw;
   text-align: center;
@@ -534,14 +536,15 @@ body {
   overflow: hidden;
 }
 .lightbox__poster,
-.lightbox__video iframe,
-.lightbox__video video {
+.lightbox__video video,
+.lightbox__video iframe {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border: 0;
 }
+.lightbox__video video { object-fit: contain; }
 .lightbox__play {
   position: absolute;
   top: 50%;
