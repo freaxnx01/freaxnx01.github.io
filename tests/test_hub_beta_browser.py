@@ -16,8 +16,8 @@ POC_URL = "https://rhyflitzer.ch/poc/webgpu-zuerich/"
 BETA_TITLE = "Rhyflitzer Zürich (Beta)"
 BETA_NOTE = "WebGPU · Chrome/Edge recommended · no missions yet"
 
-RTS_URL = "https://rts-poc.freax.games/"
-RTS_NOTE = "Desktop with mouse · German UI · against the computer"
+RTS_URL = "https://halberdia.freax.games/"
+RTS_NOTE = "German and English · against the computer or a friend"
 
 
 @pytest.fixture(scope="module")
@@ -64,13 +64,15 @@ def test_beta_card_has_badge_note_and_play_link(page):
 
 def test_rts_beta_card_and_its_short_link(page):
     card = page.locator(".hub__grid .card", has=page.locator(
-        ".card__title", has_text="Medieval RTS (Beta)"))
+        ".card__title", has_text="Halberdia (Beta)"))
     assert card.count() == 1
     assert card.get_attribute("data-beta") == "true"
     assert card.locator(".badge--beta").inner_text().strip() == "🧪 Beta"
     assert card.locator(".card__note").inner_text().strip() == RTS_NOTE
     assert card.locator(".card__play").get_attribute("href") == RTS_URL
-    assert RTS_URL in (ROOT / "rts-poc" / "index.html").read_text()
+    # its old name still leads there
+    for name in ("halberdia", "rts-poc"):
+        assert RTS_URL in (ROOT / name / "index.html").read_text()
     # the pictures are really there
     thumb = card.locator(".card__thumb")
     thumb.scroll_into_view_if_needed()
