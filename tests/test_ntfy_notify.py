@@ -19,8 +19,9 @@ def test_payload_of_a_failure_is_high_priority_and_says_so():
     assert p["message"] == "Lauf fehlgeschlagen, Details im Log."
 
 
-def test_send_without_token_does_nothing(monkeypatch):
-    calls = []
-    monkeypatch.setattr(nn.urllib.request, "urlopen", lambda *a, **k: calls.append(a))
-    assert nn.send({"topic": "t"}, token="") is False
-    assert calls == []
+def test_headers_without_token_publish_anonymously():
+    assert nn.headers("") == {"Content-Type": "application/json"}
+
+
+def test_headers_with_token_add_bearer_auth():
+    assert nn.headers("tk_x")["Authorization"] == "Bearer tk_x"

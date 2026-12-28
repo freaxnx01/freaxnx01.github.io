@@ -1,7 +1,7 @@
 """Send one push about a workflow run to the homelab ntfy.
 
 Usage: ntfy_notify.py --title T --message M --status success|failure|cancelled --click URL
-Reads the token from NTFY_TOKEN; without it the script does nothing (dormant).
+The topic allows anonymous write-only publishing; NTFY_TOKEN is sent when set.
 JSON publishing keeps umlauts intact, which HTTP headers would not.
 """
 import argparse
@@ -24,17 +24,20 @@ def payload(title: str, message: str, status: str, click: str) -> dict:
             "priority": 3, "tags": ["newspaper"], "click": click}
 
 
-def send(body: dict, token: str) -> bool:
-    """Publish the message; False (and nothing sent) when no token is configured."""
-    if not token:
-        print("NTFY_TOKEN not set; no push sent")
-        return False
+def headers(token: str) -> dict:
+    """JSON content type, plus the bearer token when one is configured."""
+    result = {"Content-Type": "application/json"}
+    if token:
+        result["Authorization"] = f"Bearer {token}"
+    return result
+
+
+def send(body: dict, token: str) -> None:
+    """Publish the message to the ntfy server."""
     request = urllib.request.Request(
-        SERVER, data=json.dumps(body).encode(), method="POST",
-        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        SERVER, data=json.dumps(body).encode(), method="POST", headers=headers(token))
     with urllib.request.urlopen(request, timeout=15) as response:
         print(f"ntfy: {response.status}")
-    return True
 
 
 def main(argv=None) -> int:
