@@ -79,6 +79,7 @@ https://www.youtube.com/@freax-games (channel ID `UCoxkoWrDOklNaE3KlKB295g`).
 | Game | Playlist |
 |---|---|
 | Rhyflitzer – Map Madness | https://www.youtube.com/playlist?list=PLZK1QeqP1C2E |
+| Barrel Blast | https://www.youtube.com/playlist?list=PLTM3TQR2r6As |
 
 Video descriptions link the game's own URL (Rhyflitzer: `https://rhyflitzer.ch`)
 and `https://freax.games`.
