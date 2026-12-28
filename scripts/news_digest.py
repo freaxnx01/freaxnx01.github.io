@@ -22,7 +22,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from build_news import POSTS, escape_and_bold
+from build_news import BETA_SUFFIX, POSTS, escape_and_bold
 from hubsite import SITE
 from make_short_links import short_links
 
@@ -117,7 +117,10 @@ def _german_date(iso: str) -> str:
 def _post_html(post: dict, cards: dict[str, str]) -> str:
     anchor = f"{SITE}/news/#{post.get('id', '')}"
     out = [f'<tr><td style="{STYLE["post"]}">']
-    out.append(f'<h2 style="{STYLE["h2"]}">{escape_and_bold(_de(post.get("title")))}</h2>')
+    # A prototype says so in the heading, like the 🧪 Beta badge on the news page.
+    suffix = htmllib.escape(BETA_SUFFIX) if post.get("beta") else ""
+    out.append(f'<h2 style="{STYLE["h2"]}">'
+               f'{escape_and_bold(_de(post.get("title")))}{suffix}</h2>')
     out.append(f'<p style="{STYLE["meta"]}">'
                f'{htmllib.escape(_german_date(post.get("date", "")))}</p>')
     for para in _de(post.get("text")).split("\n\n"):

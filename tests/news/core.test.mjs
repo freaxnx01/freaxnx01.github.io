@@ -206,3 +206,15 @@ test('renders_teaser_for_the_hub_strip', () => {
   assert.ok(plain.includes('There.'));
   assert.match(plain, /href="https:\/\/freax\.games\/"/);
 });
+
+test('beta_post_shows_the_beta_badge', () => {
+  const { renderTeaser } = core;
+  const beta = Object.assign({}, POST, { beta: true });
+  const html = renderPost(beta, 'de', CARDS);
+  assert.match(html, /class="badge badge--beta"/);
+  assert.ok(html.includes('🧪 Beta'));
+  assert.ok(!renderPost(POST, 'de', CARDS).includes('badge--beta'),
+    'a normal post has no beta badge');
+  assert.match(renderTeaser(beta, 'de', CARDS), /class="badge badge--beta"/);
+  assert.ok(!renderTeaser(POST, 'de', CARDS).includes('badge--beta'));
+});

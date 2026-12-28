@@ -48,6 +48,75 @@ def test_hub_is_a_valid_game(tmp_path):
     assert validate([post(game="hub")], SLUGS, tmp_path) == []
 
 
+def png(root, rel, width=1280, kilobytes=0):
+    """A PNG at `rel`, padded with a tEXt chunk until it weighs `kilobytes`."""
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (width, 720), (12, 16, 22)).save(
+        path, "PNG", pnginfo=_padding(kilobytes))
+    return rel
+
+
+def _padding(kilobytes):
+    from PIL.PngImagePlugin import PngInfo
+
+    info = PngInfo()
+    if kilobytes:
+        info.add_text("pad", "x" * (kilobytes * 1024))
+    return info
+
+
+def test_validate_beta_true_ok(tmp_path):
+    assert validate([post(beta=True)], SLUGS, tmp_path) == []
+
+
+def test_validate_beta_not_bool_error(tmp_path):
+    errors = validate([post(beta="yes")], SLUGS, tmp_path)
+    assert len(errors) == 1
+    assert "beta" in errors[0]
+
+
+def test_validate_gallery_png_under_400kb_ok(tmp_path):
+    rel = png(tmp_path, "gallery/rhyflitzer/super-cub.png")
+    assert validate([post(images=[rel])], SLUGS, tmp_path) == []
+
+
+def test_validate_repo_image_missing_error(tmp_path):
+    errors = validate([post(images=["assets/game-nope.png"])], SLUGS, tmp_path)
+    assert len(errors) == 1
+    assert "not found" in errors[0]
+
+
+def test_validate_repo_image_over_400kb_error(tmp_path):
+    rel = png(tmp_path, "assets/game-geography-quiz.png", kilobytes=420)
+    errors = validate([post(images=[rel])], SLUGS, tmp_path)
+    assert len(errors) == 1
+    assert "400 KB" in errors[0]
+
+
+def test_validate_repo_image_wrong_extension_error(tmp_path):
+    (tmp_path / "assets").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "assets" / "clip.gif").write_bytes(b"GIF89a")
+    errors = validate([post(images=["assets/clip.gif"])], SLUGS, tmp_path)
+    assert len(errors) == 1
+    assert "assets/clip.gif" in errors[0]
+
+
+def test_validate_news_img_rules_unchanged(tmp_path):
+    """A wide image is fine outside news/img/, but never inside it."""
+    errors = validate([post(images=[webp(tmp_path, width=1300)])], SLUGS, tmp_path)
+    assert len(errors) == 1
+    assert "1300" in errors[0]
+
+
+def test_atom_beta_post_title_has_beta_suffix(tmp_path):
+    root = ET.fromstring(atom([post(beta=True)], "de"))
+    assert root.find(f"{ATOM}entry").findtext(f"{ATOM}title") == \
+        "Buchs, Buchs oder Buchs? (Beta)"
+    plain = ET.fromstring(atom([post()], "de"))
+    assert "(Beta)" not in plain.find(f"{ATOM}entry").findtext(f"{ATOM}title")
+
+
 ERROR_CASES = {
     "duplicate_id": ([post(), post()], "2026-12-12-geo-gleiche-orte"),
     "bad_date": ([post(id="2026-13-45-x", date="2026-13-45")], "2026-13-45-x"),

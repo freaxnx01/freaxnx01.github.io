@@ -107,6 +107,11 @@
     return /^https?:\/\//.test(s) || s.charAt(0) === "/" ? s : "";
   }
 
+  // The hub's own 🧪 Beta badge, for a post about a prototype.
+  function betaBadge(post) {
+    return post && post.beta ? ' <span class="badge badge--beta">🧪 Beta</span>' : "";
+  }
+
   function pick(field, lang) {
     if (!field || typeof field !== "object") return "";
     return field[lang] || field.de || field.en || "";
@@ -132,7 +137,7 @@
     out.push('<p class="news-post__meta"><time datetime="' + esc(post.date) + '">' +
       esc(formatDate(post.date, lang)) + "</time>" +
       (card && card.title ? ' · <span class="news-post__game">' + esc(card.title) +
-        "</span>" : "") + "</p>");
+        "</span>" : "") + betaBadge(post) + "</p>");
     out.push('<h2 class="news-post__title"><a href="#' + id + '">' +
       escapeAndBold(pick(post.title, lang)) + "</a></h2>");
     out.push("</div></header>");
@@ -182,7 +187,7 @@
       '<p class="news-teaser__meta"><time datetime="' + esc(post.date) + '">' +
         esc(formatDate(post.date, lang)) + "</time>" +
         (card && card.title ? ' · <span class="news-teaser__game">' + esc(card.title) +
-          "</span>" : "") + "</p>",
+          "</span>" : "") + betaBadge(post) + "</p>",
       '<h3 class="news-teaser__title"><a href="/news/#' + id + '">' +
         escapeAndBold(pick(post.title, lang)) + "</a></h3>",
       '<p class="news-teaser__text">' + escapeAndBold(pick(post.text, lang)) + "</p>",

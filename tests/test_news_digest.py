@@ -92,6 +92,12 @@ def test_digest_html_is_german():
     assert "12.12.2026" in html, "German date format, like the news page"
 
 
+def test_digest_beta_post_shows_beta():
+    beta = dict(GEO, beta=True)
+    assert "Buchs, Buchs oder Buchs? (Beta)" in news_digest.digest_html([beta])
+    assert "(Beta)" not in news_digest.digest_html([GEO])
+
+
 def test_digest_html_uses_the_first_image_absolute():
     html = news_digest.digest_html([GEO])
     assert 'src="https://freax.games/news/img/2026-12-12-geo.webp"' in html

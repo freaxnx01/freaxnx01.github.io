@@ -26,7 +26,12 @@ MAX_IMAGES = 3
 MAX_IMAGE_WIDTH = 1280
 MAX_IMAGE_BYTES = 200 * 1024
 IMAGE_DIR = "news/img/"
-FIELDS = {"id", "date", "game", "title", "text", "images", "video", "play"}
+# Material already in the repo (gallery shots, card screenshots) may illustrate a post:
+# nothing is re-encoded there, so only the weight is capped.
+MAX_REPO_IMAGE_BYTES = 400 * 1024
+REPO_IMAGE_EXT = (".webp", ".png", ".jpg")
+FIELDS = {"id", "date", "game", "title", "text", "images", "video", "play", "beta"}
+BETA_SUFFIX = " (Beta)"
 DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 YT_RE = re.compile(
     r"^https://(?:www\.)?youtube\.com/watch\?v=([\w-]{6,})"
@@ -61,10 +66,10 @@ def escape_and_bold(text: str) -> str:
     return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
 
 
-def _image_errors(rel, root: Path) -> list[str]:
-    if not isinstance(rel, str) or not rel.startswith(IMAGE_DIR) or not rel.endswith(".webp"):
+def _news_img_errors(rel: str, path: Path) -> list[str]:
+    """The strict rule for hand-made images in news/img/: webp, 1280 px, 200 KB."""
+    if not rel.endswith(".webp"):
         return [f"image {rel!r} must be a .webp under {IMAGE_DIR}"]
-    path = root / rel
     if not path.exists():
         return [f"image {rel} not found"]
     from PIL import Image  # only needed when a post has images
@@ -75,6 +80,25 @@ def _image_errors(rel, root: Path) -> list[str]:
     size = path.stat().st_size
     if size > MAX_IMAGE_BYTES:
         return [f"image {rel} is {size // 1024} KB (max {MAX_IMAGE_BYTES // 1024} KB)"]
+    return []
+
+
+def _image_errors(rel, root: Path) -> list[str]:
+    if not isinstance(rel, str) or not rel:
+        return [f"image {rel!r} must be a path in this repo"]
+    path = root / rel
+    if rel.startswith(IMAGE_DIR):
+        return _news_img_errors(rel, path)
+    # Anywhere else in the repo: reuse what is already committed, as it is.
+    if rel.startswith("/") or ".." in rel.split("/") or not rel.endswith(REPO_IMAGE_EXT):
+        return [f"image {rel!r} must be a repo path ending in "
+                f"{', '.join(REPO_IMAGE_EXT)}"]
+    if not path.exists():
+        return [f"image {rel} not found"]
+    size = path.stat().st_size
+    if size > MAX_REPO_IMAGE_BYTES:
+        return [f"image {rel} is {size // 1024} KB "
+                f"(max {MAX_REPO_IMAGE_BYTES // 1024} KB)"]
     return []
 
 
@@ -145,6 +169,9 @@ def validate(posts: list[dict], card_slugs: set[str], root: Path = REPO) -> list
                 for msg in _image_errors(rel, root):
                     err(msg)
 
+        if "beta" in post and not isinstance(post["beta"], bool):
+            err(f"beta {post['beta']!r} must be true or false")
+
         video = post.get("video")
         if video is not None and not youtube_id(video):
             err(f"video {video!r} is not a YouTube URL")
@@ -173,6 +200,12 @@ def _xml(text: str) -> str:
     return htmllib.escape(text, quote=False)
 
 
+def feed_title(post: dict, lang: str) -> str:
+    """The post title as a feed reader sees it; a prototype says so in the title."""
+    title = post.get("title", {}).get(lang, "")
+    return f"{title}{BETA_SUFFIX}" if post.get("beta") else title
+
+
 def atom(posts: list[dict], lang: str) -> str:
     """Atom feed of the newest MAX_ENTRIES posts in one language."""
     items = posts[:MAX_ENTRIES]
@@ -193,7 +226,7 @@ def atom(posts: list[dict], lang: str) -> str:
         stamp = f"{post['date']}T00:00:00Z"
         out += [
             "  <entry>",
-            f'    <title>{_xml(post.get("title", {}).get(lang, ""))}</title>',
+            f'    <title>{_xml(feed_title(post, lang))}</title>',
             f"    <id>{TAG}{post['id']}</id>",
             f'    <link rel="alternate" type="text/html" href="{_xml(url)}"/>',
             f"    <updated>{stamp}</updated>",
