@@ -5,8 +5,32 @@
   <link rel="alternate" type="text/html" href="https://freax.games/news/"/>
   <link rel="self" type="application/atom+xml" href="https://freax.games/news/feed.en.xml"/>
   <id>tag:freax.games,2026:news/feed.en</id>
-  <updated>2026-12-12T00:00:00Z</updated>
+  <updated>2026-12-28T00:00:00Z</updated>
   <author><name>freax.games</name></author>
+  <entry>
+    <title>Two new jets: Hunter and Mirage</title>
+    <id>tag:freax.games,2026:news/2026-12-28-rhyflitzer-jets</id>
+    <link rel="alternate" type="text/html" href="https://freax.games/news/#2026-12-28-rhyflitzer-jets"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <published>2026-12-28T00:00:00Z</published>
+    <content type="html">&lt;p&gt;In &lt;strong&gt;Rhyflitzer&lt;/strong&gt; you can now fly the &lt;strong&gt;Hunter&lt;/strong&gt; and the &lt;strong&gt;Mirage III S&lt;/strong&gt; too: press J and pick your jet (ready for take-off). With N the Mirage even flies faster than sound, but she also lands the fastest.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.youtube.com/watch?v=tGSdWUjFgFU"&gt;Watch the video&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://rhyflitzer.ch/"&gt;Play it&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>It is raining in Zürich (Beta)</title>
+    <id>tag:freax.games,2026:news/2026-12-28-zuerich-rain</id>
+    <link rel="alternate" type="text/html" href="https://freax.games/news/#2026-12-28-zuerich-rain"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <published>2026-12-28T00:00:00Z</published>
+    <content type="html">&lt;p&gt;In the &lt;strong&gt;Rhyflitzer Zürich&lt;/strong&gt; prototype you can now make it &lt;strong&gt;rain&lt;/strong&gt;: press Shift+R or tap the state in the top right to step from dry to wet to rain. Rings run across the puddles, and spray flies up behind your wheels.&lt;/p&gt;&lt;p&gt;&lt;a href="https://rhyflitzer.ch/poc/webgpu-zuerich/"&gt;Play it&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Jumps and dirt in Kit Racer</title>
+    <id>tag:freax.games,2026:news/2026-12-28-kit-racer-jumps</id>
+    <link rel="alternate" type="text/html" href="https://freax.games/news/#2026-12-28-kit-racer-jumps"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <published>2026-12-28T00:00:00Z</published>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Kit Racer&lt;/strong&gt; has new track pieces with real &lt;strong&gt;jumps&lt;/strong&gt;: ramp, tabletop and whoops. Any piece can now be &lt;strong&gt;dirt&lt;/strong&gt; too, where you slide more, and The Claypit is now a real rallycross track.&lt;/p&gt;&lt;p&gt;&lt;a href="https://kit-racer.freax.games/"&gt;Play it&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Take off from Schupfart</title>
     <id>tag:freax.games,2026:news/2026-12-12-rhyflitzer-super-cub</id>

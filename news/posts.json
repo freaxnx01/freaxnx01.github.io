@@ -1,5 +1,49 @@
 [
   {
+    "id": "2026-12-28-rhyflitzer-jets",
+    "date": "2026-12-28",
+    "game": "rhyflitzer",
+    "title": {
+      "de": "Zwei neue Jets: Hunter und Mirage",
+      "en": "Two new jets: Hunter and Mirage"
+    },
+    "text": {
+      "de": "In **Rhyflitzer** kannst Du jetzt auch den **Hunter** und die **Mirage III S** fliegen: Drück J und wähl Deinen Jet (startbereit). Mit N fliegt die Mirage sogar schneller als der Schall, dafür landet sie auch am schnellsten.",
+      "en": "In **Rhyflitzer** you can now fly the **Hunter** and the **Mirage III S** too: press J and pick your jet (ready for take-off). With N the Mirage even flies faster than sound, but she also lands the fastest."
+    },
+    "video": "https://www.youtube.com/watch?v=tGSdWUjFgFU",
+    "play": "https://rhyflitzer.ch/"
+  },
+  {
+    "id": "2026-12-28-zuerich-rain",
+    "date": "2026-12-28",
+    "game": "rhyflitzer-zuerich",
+    "title": {
+      "de": "Es regnet in Zürich",
+      "en": "It is raining in Zürich"
+    },
+    "text": {
+      "de": "Im Prototyp **Rhyflitzer Zürich** kannst Du es jetzt **regnen** lassen: Mit Shift+R oder Antippen der Anzeige oben rechts wechselst Du von trocken über nass zu Regen. Auf den Pfützen laufen Ringe, und hinter den Rädern spritzt die Gischt.",
+      "en": "In the **Rhyflitzer Zürich** prototype you can now make it **rain**: press Shift+R or tap the state in the top right to step from dry to wet to rain. Rings run across the puddles, and spray flies up behind your wheels."
+    },
+    "beta": true,
+    "play": "https://rhyflitzer.ch/poc/webgpu-zuerich/"
+  },
+  {
+    "id": "2026-12-28-kit-racer-jumps",
+    "date": "2026-12-28",
+    "game": "kit-racer",
+    "title": {
+      "de": "Sprünge und Dreck im Kit Racer",
+      "en": "Jumps and dirt in Kit Racer"
+    },
+    "text": {
+      "de": "**Kit Racer** hat neue Streckenteile mit echten **Sprüngen**: Rampe, Tabletop und Whoops. Jedes Teil kann jetzt auch aus **Erde** sein, da rutschst Du mehr, und The Claypit ist nun eine richtige Rallycross-Strecke.",
+      "en": "**Kit Racer** has new track pieces with real **jumps**: ramp, tabletop and whoops. Any piece can now be **dirt** too, where you slide more, and The Claypit is now a real rallycross track."
+    },
+    "play": "https://kit-racer.freax.games/"
+  },
+  {
     "id": "2026-12-12-rhyflitzer-super-cub",
     "date": "2026-12-12",
     "game": "rhyflitzer",
