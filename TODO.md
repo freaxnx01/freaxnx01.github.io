@@ -14,8 +14,8 @@
 - [ ] Mailcow alias `news@freax.games` pointing at the maintainer's mailbox
 - [ ] In Brevo: a German list and a sign-up form with double opt-in; give Claude the form URL for `NEWSLETTER_FORM` in `news/news.js`
 - [ ] Put the API key and the list id into Passbolt and set the repo secrets `BREVO_API_KEY` and `BREVO_LIST_ID` (until then `news-digest.yml` only does dry runs; first real mail on the next Sunday with posts from the last 7 days)
-- [ ] News autopilot: add `.github/workflows/news-auto.yml` from Task 5 of the plan in issue #76 (the pipeline token cannot push workflow files)
-- [ ] News autopilot: start one dry run (Actions → News autopilot → dry_run) and check the summary before the first Saturday
+- [x] News autopilot: add `.github/workflows/news-auto.yml` from Task 5 of the plan in issue #76 (the pipeline token cannot push workflow files)
+- [x] News autopilot: start one dry run (Actions → News autopilot → dry_run) and check the summary before the first Saturday
 
 ## Gallery
 
