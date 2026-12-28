@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent.parent
 ZUERICH = "Rhyflitzer Zürich (Beta)"
-PLAIN = "Kit Racer"
+PLAIN = "Welpen-Wäscherei"
 FIRST_CAPTION = "Hovering over the Altstadt: the view reaches the Uetliberg"
 POSTER = "gallery/rhyflitzer-zuerich/hover-altstadt.webp"
 VIDEO_FIXTURE = {

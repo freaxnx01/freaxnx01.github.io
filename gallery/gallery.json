@@ -182,5 +182,753 @@
       "poster": "gallery/halberdia/animals-desert.webp",
       "caption": "Video: camels, meerkats, fennec foxes and gazelles in the desert"
     }
+  ],
+  "acronym-quiz": [
+    {
+      "type": "image",
+      "src": "gallery/acronym-quiz/1.webp",
+      "caption": "Topic selection"
+    },
+    {
+      "type": "image",
+      "src": "gallery/acronym-quiz/2.webp",
+      "caption": "A question"
+    },
+    {
+      "type": "image",
+      "src": "gallery/acronym-quiz/3.webp",
+      "caption": "The answer is revealed"
+    }
+  ],
+  "aerodrome-apex": [
+    {
+      "type": "image",
+      "src": "gallery/aerodrome-apex/1.webp",
+      "caption": "Track and car selection"
+    },
+    {
+      "type": "image",
+      "src": "gallery/aerodrome-apex/2.webp",
+      "caption": "The start grid"
+    },
+    {
+      "type": "image",
+      "src": "gallery/aerodrome-apex/3.webp",
+      "caption": "On the track"
+    }
+  ],
+  "barrel-shooter": [
+    {
+      "type": "image",
+      "src": "gallery/barrel-shooter/1.webp",
+      "caption": "The barrel pyramid"
+    },
+    {
+      "type": "image",
+      "src": "gallery/barrel-shooter/2.webp",
+      "caption": "A basketball on its way"
+    },
+    {
+      "type": "image",
+      "src": "gallery/barrel-shooter/3.webp",
+      "caption": "Barrels start to fall"
+    }
+  ],
+  "battleship-toys": [
+    {
+      "type": "image",
+      "src": "gallery/battleship-toys/1.webp",
+      "caption": "Menu"
+    },
+    {
+      "type": "image",
+      "src": "gallery/battleship-toys/2.webp",
+      "caption": "The toy sea and its islands"
+    },
+    {
+      "type": "image",
+      "src": "gallery/battleship-toys/3.webp",
+      "caption": "A sea monster appears"
+    }
+  ],
+  "beach-buggy-racer": [
+    {
+      "type": "image",
+      "src": "gallery/beach-buggy-racer/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/beach-buggy-racer/2.webp",
+      "caption": "Off the start line"
+    },
+    {
+      "type": "image",
+      "src": "gallery/beach-buggy-racer/3.webp",
+      "caption": "Full speed along the beach"
+    }
+  ],
+  "bmx-beach-jam": [
+    {
+      "type": "image",
+      "src": "gallery/bmx-beach-jam/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/bmx-beach-jam/2.webp",
+      "caption": "A jump over the dunes"
+    },
+    {
+      "type": "image",
+      "src": "gallery/bmx-beach-jam/3.webp",
+      "caption": "Riding along the beach"
+    }
+  ],
+  "brickfall": [
+    {
+      "type": "image",
+      "src": "gallery/brickfall/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/brickfall/2.webp",
+      "caption": "The first wall"
+    },
+    {
+      "type": "image",
+      "src": "gallery/brickfall/3.webp",
+      "caption": "Holes in the wall"
+    }
+  ],
+  "civitas": [
+    {
+      "type": "image",
+      "src": "gallery/civitas/1.webp",
+      "caption": "Choose your people"
+    },
+    {
+      "type": "image",
+      "src": "gallery/civitas/2.webp",
+      "caption": "The technology tree"
+    },
+    {
+      "type": "image",
+      "src": "gallery/civitas/3.webp",
+      "caption": "The map in round one"
+    }
+  ],
+  "cluck-and-load": [
+    {
+      "type": "image",
+      "src": "gallery/cluck-and-load/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/cluck-and-load/2.webp",
+      "caption": "First birds"
+    },
+    {
+      "type": "image",
+      "src": "gallery/cluck-and-load/3.webp",
+      "caption": "A bird very close"
+    }
+  ],
+  "criss-cross": [
+    {
+      "type": "image",
+      "src": "gallery/criss-cross/1.webp",
+      "caption": "Start page"
+    },
+    {
+      "type": "image",
+      "src": "gallery/criss-cross/2.webp",
+      "caption": "Checking the words"
+    },
+    {
+      "type": "image",
+      "src": "gallery/criss-cross/3.webp",
+      "caption": "The finished crossword"
+    }
+  ],
+  "dustline": [
+    {
+      "type": "image",
+      "src": "gallery/dustline/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/dustline/2.webp",
+      "caption": "Take-off over the desert"
+    },
+    {
+      "type": "image",
+      "src": "gallery/dustline/3.webp",
+      "caption": "Across the road"
+    }
+  ],
+  "esel-running": [
+    {
+      "type": "image",
+      "src": "gallery/esel-running/1.webp",
+      "caption": "Ready to start"
+    },
+    {
+      "type": "image",
+      "src": "gallery/esel-running/2.webp",
+      "caption": "Donkey and carrot"
+    },
+    {
+      "type": "image",
+      "src": "gallery/esel-running/3.webp",
+      "caption": "Obstacles on the track"
+    }
+  ],
+  "fruit-frenzy": [
+    {
+      "type": "image",
+      "src": "gallery/fruit-frenzy/1.webp",
+      "caption": "Choose a mode"
+    },
+    {
+      "type": "image",
+      "src": "gallery/fruit-frenzy/2.webp",
+      "caption": "First fruit"
+    },
+    {
+      "type": "image",
+      "src": "gallery/fruit-frenzy/3.webp",
+      "caption": "A combo"
+    }
+  ],
+  "gem-cascade": [
+    {
+      "type": "image",
+      "src": "gallery/gem-cascade/1.webp",
+      "caption": "A match of three"
+    },
+    {
+      "type": "image",
+      "src": "gallery/gem-cascade/2.webp",
+      "caption": "Gems are falling"
+    },
+    {
+      "type": "image",
+      "src": "gallery/gem-cascade/3.webp",
+      "caption": "A big cascade"
+    }
+  ],
+  "geography-quiz": [
+    {
+      "type": "image",
+      "src": "gallery/geography-quiz/1.webp",
+      "caption": "All quizzes"
+    },
+    {
+      "type": "image",
+      "src": "gallery/geography-quiz/2.webp",
+      "caption": "Neighbouring countries"
+    },
+    {
+      "type": "image",
+      "src": "gallery/geography-quiz/3.webp",
+      "caption": "Fun with Flags"
+    }
+  ],
+  "gorillazz": [
+    {
+      "type": "image",
+      "src": "gallery/gorillazz/1.webp",
+      "caption": "Gorillas on the skyline"
+    },
+    {
+      "type": "image",
+      "src": "gallery/gorillazz/2.webp",
+      "caption": "A plane crosses the city"
+    },
+    {
+      "type": "image",
+      "src": "gallery/gorillazz/3.webp",
+      "caption": "A banana in flight"
+    }
+  ],
+  "huusli-jagd": [
+    {
+      "type": "image",
+      "src": "gallery/huusli-jagd/1.webp",
+      "caption": "Edition and players"
+    },
+    {
+      "type": "image",
+      "src": "gallery/huusli-jagd/2.webp",
+      "caption": "The board"
+    },
+    {
+      "type": "image",
+      "src": "gallery/huusli-jagd/3.webp",
+      "caption": "A property card"
+    }
+  ],
+  "iron-valhalla": [
+    {
+      "type": "image",
+      "src": "gallery/iron-valhalla/1.webp",
+      "caption": "The battlefield"
+    },
+    {
+      "type": "image",
+      "src": "gallery/iron-valhalla/2.webp",
+      "caption": "Choosing a move"
+    },
+    {
+      "type": "image",
+      "src": "gallery/iron-valhalla/3.webp",
+      "caption": "The opponent answers"
+    }
+  ],
+  "kick-fury": [
+    {
+      "type": "image",
+      "src": "gallery/kick-fury/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/kick-fury/2.webp",
+      "caption": "Face to face in the ring"
+    },
+    {
+      "type": "image",
+      "src": "gallery/kick-fury/3.webp",
+      "caption": "Round one"
+    }
+  ],
+  "kit-racer": [
+    {
+      "type": "image",
+      "src": "gallery/kit-racer/1.webp",
+      "caption": "At the start line"
+    },
+    {
+      "type": "image",
+      "src": "gallery/kit-racer/2.webp",
+      "caption": "On the track"
+    },
+    {
+      "type": "image",
+      "src": "gallery/kit-racer/3.webp",
+      "caption": "Through the forest"
+    }
+  ],
+  "marquee-quiz": [
+    {
+      "type": "image",
+      "src": "gallery/marquee-quiz/1.webp",
+      "caption": "Tonight's programme"
+    },
+    {
+      "type": "image",
+      "src": "gallery/marquee-quiz/2.webp",
+      "caption": "A question"
+    },
+    {
+      "type": "image",
+      "src": "gallery/marquee-quiz/3.webp",
+      "caption": "Correct answer"
+    }
+  ],
+  "maze-muncher": [
+    {
+      "type": "image",
+      "src": "gallery/maze-muncher/1.webp",
+      "caption": "Attract screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/maze-muncher/2.webp",
+      "caption": "The chase begins"
+    },
+    {
+      "type": "image",
+      "src": "gallery/maze-muncher/3.webp",
+      "caption": "Eating pellets"
+    }
+  ],
+  "millionenfrage": [
+    {
+      "type": "image",
+      "src": "gallery/millionenfrage/1.webp",
+      "caption": "Start page"
+    },
+    {
+      "type": "image",
+      "src": "gallery/millionenfrage/2.webp",
+      "caption": "Final answer?"
+    },
+    {
+      "type": "image",
+      "src": "gallery/millionenfrage/3.webp",
+      "caption": "Correct"
+    }
+  ],
+  "moon-lander": [
+    {
+      "type": "image",
+      "src": "gallery/moon-lander/1.webp",
+      "caption": "Flight manual"
+    },
+    {
+      "type": "image",
+      "src": "gallery/moon-lander/2.webp",
+      "caption": "On the way down"
+    },
+    {
+      "type": "image",
+      "src": "gallery/moon-lander/3.webp",
+      "caption": "Main engine burning"
+    }
+  ],
+  "n-s-clone": [
+    {
+      "type": "image",
+      "src": "gallery/n-s-clone/1.webp",
+      "caption": "The bridge"
+    },
+    {
+      "type": "image",
+      "src": "gallery/n-s-clone/2.webp",
+      "caption": "Armies clash"
+    },
+    {
+      "type": "image",
+      "src": "gallery/n-s-clone/3.webp",
+      "caption": "Manoeuvring the troops"
+    }
+  ],
+  "neon-pong": [
+    {
+      "type": "image",
+      "src": "gallery/neon-pong/1.webp",
+      "caption": "Menu"
+    },
+    {
+      "type": "image",
+      "src": "gallery/neon-pong/2.webp",
+      "caption": "Serve"
+    },
+    {
+      "type": "image",
+      "src": "gallery/neon-pong/3.webp",
+      "caption": "A rally with a power-up"
+    }
+  ],
+  "nibbles": [
+    {
+      "type": "image",
+      "src": "gallery/nibbles/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/nibbles/2.webp",
+      "caption": "Level 1"
+    },
+    {
+      "type": "image",
+      "src": "gallery/nibbles/3.webp",
+      "caption": "On the hunt"
+    }
+  ],
+  "oil-fever-89": [
+    {
+      "type": "image",
+      "src": "gallery/oil-fever-89/1.webp",
+      "caption": "Three action games"
+    },
+    {
+      "type": "image",
+      "src": "gallery/oil-fever-89/2.webp",
+      "caption": "Firefighting"
+    },
+    {
+      "type": "image",
+      "src": "gallery/oil-fever-89/3.webp",
+      "caption": "Pipeline"
+    }
+  ],
+  "photo-puzzler": [
+    {
+      "type": "image",
+      "src": "gallery/photo-puzzler/1.webp",
+      "caption": "Sliding puzzle"
+    },
+    {
+      "type": "image",
+      "src": "gallery/photo-puzzler/2.webp",
+      "caption": "Jigsaw mode"
+    },
+    {
+      "type": "image",
+      "src": "gallery/photo-puzzler/3.webp",
+      "caption": "Another photo"
+    }
+  ],
+  "plod": [
+    {
+      "type": "image",
+      "src": "gallery/plod/1.webp",
+      "caption": "Level start"
+    },
+    {
+      "type": "image",
+      "src": "gallery/plod/2.webp",
+      "caption": "The plods march out"
+    },
+    {
+      "type": "image",
+      "src": "gallery/plod/3.webp",
+      "caption": "On their way"
+    }
+  ],
+  "rockfall": [
+    {
+      "type": "image",
+      "src": "gallery/rockfall/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rockfall/2.webp",
+      "caption": "Cave 1"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rockfall/3.webp",
+      "caption": "Digging tunnels"
+    }
+  ],
+  "sky-fury": [
+    {
+      "type": "image",
+      "src": "gallery/sky-fury/1.webp",
+      "caption": "Briefing"
+    },
+    {
+      "type": "image",
+      "src": "gallery/sky-fury/2.webp",
+      "caption": "Over the carrier"
+    },
+    {
+      "type": "image",
+      "src": "gallery/sky-fury/3.webp",
+      "caption": "A plane in the sky"
+    }
+  ],
+  "space-invaders": [
+    {
+      "type": "image",
+      "src": "gallery/space-invaders/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/space-invaders/2.webp",
+      "caption": "The invasion"
+    },
+    {
+      "type": "image",
+      "src": "gallery/space-invaders/3.webp",
+      "caption": "Shields under fire"
+    }
+  ],
+  "splashdown": [
+    {
+      "type": "image",
+      "src": "gallery/splashdown/1.webp",
+      "caption": "Choose your character"
+    },
+    {
+      "type": "image",
+      "src": "gallery/splashdown/2.webp",
+      "caption": "Down the river"
+    },
+    {
+      "type": "image",
+      "src": "gallery/splashdown/3.webp",
+      "caption": "Obstacles ahead"
+    }
+  ],
+  "stack-duel": [
+    {
+      "type": "image",
+      "src": "gallery/stack-duel/1.webp",
+      "caption": "Menu"
+    },
+    {
+      "type": "image",
+      "src": "gallery/stack-duel/2.webp",
+      "caption": "Two stacks in a duel"
+    },
+    {
+      "type": "image",
+      "src": "gallery/stack-duel/3.webp",
+      "caption": "A round is won"
+    }
+  ],
+  "stylestar": [
+    {
+      "type": "image",
+      "src": "gallery/stylestar/1.webp",
+      "caption": "Start"
+    },
+    {
+      "type": "image",
+      "src": "gallery/stylestar/2.webp",
+      "caption": "Dressing for the theme"
+    },
+    {
+      "type": "image",
+      "src": "gallery/stylestar/3.webp",
+      "caption": "A new hairstyle"
+    }
+  ],
+  "tank-toys": [
+    {
+      "type": "image",
+      "src": "gallery/tank-toys/1.webp",
+      "caption": "Menu"
+    },
+    {
+      "type": "image",
+      "src": "gallery/tank-toys/2.webp",
+      "caption": "The battlefield"
+    },
+    {
+      "type": "image",
+      "src": "gallery/tank-toys/3.webp",
+      "caption": "Tanks on the move"
+    }
+  ],
+  "toepferscheibe": [
+    {
+      "type": "image",
+      "src": "gallery/toepferscheibe/1.webp",
+      "caption": "Shaping on the wheel"
+    },
+    {
+      "type": "image",
+      "src": "gallery/toepferscheibe/2.webp",
+      "caption": "Choosing a glaze"
+    },
+    {
+      "type": "image",
+      "src": "gallery/toepferscheibe/3.webp",
+      "caption": "Fresh from the kiln"
+    }
+  ],
+  "trip-muncher": [
+    {
+      "type": "image",
+      "src": "gallery/trip-muncher/1.webp",
+      "caption": "Title screen"
+    },
+    {
+      "type": "image",
+      "src": "gallery/trip-muncher/2.webp",
+      "caption": "On the road"
+    },
+    {
+      "type": "image",
+      "src": "gallery/trip-muncher/3.webp",
+      "caption": "Collecting miles"
+    }
+  ],
+  "tschau-sepp": [
+    {
+      "type": "image",
+      "src": "gallery/tschau-sepp/1.webp",
+      "caption": "Game options"
+    },
+    {
+      "type": "image",
+      "src": "gallery/tschau-sepp/2.webp",
+      "caption": "Swiss Jass cards"
+    },
+    {
+      "type": "image",
+      "src": "gallery/tschau-sepp/3.webp",
+      "caption": "Your turn"
+    }
+  ],
+  "voxel-sandbox": [
+    {
+      "type": "image",
+      "src": "gallery/voxel-sandbox/1.webp",
+      "caption": "Grass and earth"
+    },
+    {
+      "type": "image",
+      "src": "gallery/voxel-sandbox/2.webp",
+      "caption": "In the forest"
+    },
+    {
+      "type": "image",
+      "src": "gallery/voxel-sandbox/3.webp",
+      "caption": "Controls"
+    }
+  ],
+  "wipfelkratzer": [
+    {
+      "type": "image",
+      "src": "gallery/wipfelkratzer/1.webp",
+      "caption": "The tower by day"
+    },
+    {
+      "type": "image",
+      "src": "gallery/wipfelkratzer/2.webp",
+      "caption": "The tower at night"
+    },
+    {
+      "type": "image",
+      "src": "gallery/wipfelkratzer/3.webp",
+      "caption": "The forest map"
+    }
+  ],
+  "wortduell": [
+    {
+      "type": "image",
+      "src": "gallery/wortduell/1.webp",
+      "caption": "Choose your duel"
+    },
+    {
+      "type": "image",
+      "src": "gallery/wortduell/2.webp",
+      "caption": "The board"
+    },
+    {
+      "type": "image",
+      "src": "gallery/wortduell/3.webp",
+      "caption": "A word on the board"
+    }
+  ],
+  "zen-sudoku": [
+    {
+      "type": "image",
+      "src": "gallery/zen-sudoku/1.webp",
+      "caption": "A fresh puzzle"
+    },
+    {
+      "type": "image",
+      "src": "gallery/zen-sudoku/2.webp",
+      "caption": "Matching digits highlighted"
+    },
+    {
+      "type": "image",
+      "src": "gallery/zen-sudoku/3.webp",
+      "caption": "Rows and columns highlighted"
+    }
   ]
 }
