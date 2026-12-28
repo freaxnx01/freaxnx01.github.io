@@ -1,5 +1,59 @@
 [
   {
+    "id": "2026-12-28-halberdia-industry",
+    "date": "2026-12-28",
+    "game": "halberdia",
+    "title": {
+      "de": "Halberdia fährt ins Industriezeitalter",
+      "en": "Halberdia enters the age of industry"
+    },
+    "text": {
+      "de": "Der Prototyp **Halberdia** hat ein neues Zeitalter nach dem Schiesspulver: das **Industriezeitalter** mit Eisenbahn und Telegraf, eigener Musik und einem Flugplatz mit **Ballon**, Eindecker und Luftschiff.",
+      "en": "The **Halberdia** prototype has a new age after gunpowder: the **age of industry**, with railways and the telegraph, its own music and an airfield with **balloon**, monoplane and airship."
+    },
+    "beta": true,
+    "images": [
+      "gallery/halberdia/redcoats.webp"
+    ],
+    "play": "https://halberdia.freax.games/"
+  },
+  {
+    "id": "2026-12-28-rhyflitzer-loops",
+    "date": "2026-12-28",
+    "game": "rhyflitzer",
+    "title": {
+      "de": "Loopings und Rollen am Himmel",
+      "en": "Loops and rolls in the sky"
+    },
+    "text": {
+      "de": "In **Rhyflitzer** kannst Du jetzt mit dem Flugzeug Kunststücke fliegen: Mit genug Tempo trägt Dich die gehaltene Pfeiltaste nach unten durch einen **Looping**. Hältst Du links oder rechts bei voller Schräglage etwas länger, gibt es eine **Rolle**.",
+      "en": "You can now do stunts with the plane in **Rhyflitzer**: with enough speed, holding the down arrow carries you through a full **loop**. Hold left or right a little longer at full bank and the plane **rolls**."
+    },
+    "images": [
+      "gallery/rhyflitzer/helikopter-rhein.webp"
+    ],
+    "video": "https://www.youtube.com/watch?v=tGSdWUjFgFU",
+    "play": "https://rhyflitzer.ch/"
+  },
+  {
+    "id": "2026-12-28-zuerich-landmarks",
+    "date": "2026-12-28",
+    "game": "rhyflitzer-zuerich",
+    "title": {
+      "de": "Zürichs Wahrzeichen stehen in 3D",
+      "en": "Zürich's landmarks stand in 3D"
+    },
+    "text": {
+      "de": "Im Prototyp **Rhyflitzer Zürich** stehen jetzt **Hauptbahnhof**, ETH, Grossmünster, **Opernhaus**, Kunsthaus, Rathaus und weitere Bauten als richtige 3D-Modelle. Entdecke sie bei Deiner nächsten Fahrt durch die Stadt.",
+      "en": "In the **Rhyflitzer Zürich** prototype the **Hauptbahnhof**, ETH, Grossmünster, **Opernhaus**, Kunsthaus, Rathaus and more now stand as real 3D models. Look out for them on your next drive through the city."
+    },
+    "beta": true,
+    "images": [
+      "gallery/rhyflitzer-zuerich/landmark-hauptbahnhof.webp"
+    ],
+    "play": "https://rhyflitzer.ch/poc/webgpu-zuerich/"
+  },
+  {
     "id": "2026-12-28-rhyflitzer-jets",
     "date": "2026-12-28",
     "game": "rhyflitzer",

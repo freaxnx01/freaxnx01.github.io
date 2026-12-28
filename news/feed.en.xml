@@ -8,6 +8,30 @@
   <updated>2026-12-28T00:00:00Z</updated>
   <author><name>freax.games</name></author>
   <entry>
+    <title>Halberdia enters the age of industry (Beta)</title>
+    <id>tag:freax.games,2026:news/2026-12-28-halberdia-industry</id>
+    <link rel="alternate" type="text/html" href="https://freax.games/news/#2026-12-28-halberdia-industry"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <published>2026-12-28T00:00:00Z</published>
+    <content type="html">&lt;p&gt;&lt;img src="https://freax.games/gallery/halberdia/redcoats.webp" alt=""&gt;&lt;/p&gt;&lt;p&gt;The &lt;strong&gt;Halberdia&lt;/strong&gt; prototype has a new age after gunpowder: the &lt;strong&gt;age of industry&lt;/strong&gt;, with railways and the telegraph, its own music and an airfield with &lt;strong&gt;balloon&lt;/strong&gt;, monoplane and airship.&lt;/p&gt;&lt;p&gt;&lt;a href="https://halberdia.freax.games/"&gt;Play it&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Loops and rolls in the sky</title>
+    <id>tag:freax.games,2026:news/2026-12-28-rhyflitzer-loops</id>
+    <link rel="alternate" type="text/html" href="https://freax.games/news/#2026-12-28-rhyflitzer-loops"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <published>2026-12-28T00:00:00Z</published>
+    <content type="html">&lt;p&gt;&lt;img src="https://freax.games/gallery/rhyflitzer/helikopter-rhein.webp" alt=""&gt;&lt;/p&gt;&lt;p&gt;You can now do stunts with the plane in &lt;strong&gt;Rhyflitzer&lt;/strong&gt;: with enough speed, holding the down arrow carries you through a full &lt;strong&gt;loop&lt;/strong&gt;. Hold left or right a little longer at full bank and the plane &lt;strong&gt;rolls&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;&lt;a href="https://www.youtube.com/watch?v=tGSdWUjFgFU"&gt;Watch the video&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href="https://rhyflitzer.ch/"&gt;Play it&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Zürich's landmarks stand in 3D (Beta)</title>
+    <id>tag:freax.games,2026:news/2026-12-28-zuerich-landmarks</id>
+    <link rel="alternate" type="text/html" href="https://freax.games/news/#2026-12-28-zuerich-landmarks"/>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <published>2026-12-28T00:00:00Z</published>
+    <content type="html">&lt;p&gt;&lt;img src="https://freax.games/gallery/rhyflitzer-zuerich/landmark-hauptbahnhof.webp" alt=""&gt;&lt;/p&gt;&lt;p&gt;In the &lt;strong&gt;Rhyflitzer Zürich&lt;/strong&gt; prototype the &lt;strong&gt;Hauptbahnhof&lt;/strong&gt;, ETH, Grossmünster, &lt;strong&gt;Opernhaus&lt;/strong&gt;, Kunsthaus, Rathaus and more now stand as real 3D models. Look out for them on your next drive through the city.&lt;/p&gt;&lt;p&gt;&lt;a href="https://rhyflitzer.ch/poc/webgpu-zuerich/"&gt;Play it&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <title>Two new jets: Hunter and Mirage</title>
     <id>tag:freax.games,2026:news/2026-12-28-rhyflitzer-jets</id>
     <link rel="alternate" type="text/html" href="https://freax.games/news/#2026-12-28-rhyflitzer-jets"/>
