@@ -1,0 +1,108 @@
+name: News autopilot
+# Weekly: Claude picks 0-3 changelog highlights (beta games included) and publishes
+# them as hub news posts; a validator guards master. The Sunday digest mails them.
+# Spec: docs/superpowers/specs/2026-12-28-news-auto-design.md
+# Kill switch: repository variable NEWS_AUTO=off.
+on:
+  schedule:
+    - cron: "0 9 * * 6"   # Saturday 09:00 UTC = 10:00 in Zurich (11:00 in summer)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Write and check the posts, push nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: news-auto
+  cancel-in-progress: false
+
+jobs:
+  news:
+    if: vars.NEWS_AUTO != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow and pytest
+        run: pip install Pillow==10.4.0 pytest==9.1.1
+
+      - name: Run date and old posts
+        run: |
+          echo "RUN_DATE=$(TZ=Europe/Zurich date +%F)" >> "$GITHUB_ENV"
+          cp news/posts.json /tmp/old-posts.json
+
+      - name: Candidates from the changelogs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/news_candidates.py --since-last-run --today "$RUN_DATE" --json > /tmp/candidates.json
+          if [ "$(python3 -c 'import json;print(len(json.load(open("/tmp/candidates.json"))))')" = "0" ]; then
+            echo "HAVE_CANDIDATES=false" >> "$GITHUB_ENV"
+            echo "No new changelog entries since the last run." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "HAVE_CANDIDATES=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Claude writes the posts
+        if: env.HAVE_CANDIDATES == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          sed "s/{{RUN_DATE}}/$RUN_DATE/g" scripts/news_auto_prompt.md > /tmp/prompt.md
+          npx -y @anthropic-ai/claude-code -p "$(cat /tmp/prompt.md)" \
+            --model sonnet --max-turns 30 --add-dir /tmp \
+            --allowedTools "Read,Glob,Grep,Edit(news/posts.json)" | tee /tmp/claude.txt
+          { echo "### Claude"; cat /tmp/claude.txt; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Only news/posts.json may have changed
+        run: |
+          changed=$(git status --porcelain | grep -v ' news/posts.json$' || true)
+          if [ -n "$changed" ]; then
+            echo "::error::Claude changed files other than news/posts.json:"; echo "$changed"; exit 1
+          fi
+
+      - name: Validate the new posts
+        run: python3 scripts/validate_news.py --old /tmp/old-posts.json --run-date "$RUN_DATE"
+
+      - name: Feeds, tests and run state
+        run: |
+          python3 scripts/build_news.py
+          python3 -m pytest -q tests/test_build_news.py
+          python3 scripts/news_state.py --candidates /tmp/candidates.json --run-date "$RUN_DATE"
+
+      - name: Summary of the new posts
+        run: |
+          python3 - <<'EOF' | tee /tmp/titles.txt
+          import json
+          old = {p["id"] for p in json.load(open("/tmp/old-posts.json"))}
+          new = [p for p in json.load(open("news/posts.json")) if p["id"] not in old]
+          print(", ".join(p["title"]["de"] for p in new))
+          EOF
+          { echo "### New posts"; echo "$(cat /tmp/titles.txt)"; echo; echo "Dry run: $DRY_RUN"; } >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit, push and build Pages
+        if: env.DRY_RUN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titles=$(cat /tmp/titles.txt)
+          if [ -n "$titles" ]; then msg="feat(news): $titles"; else msg="chore(news): no highlights this week"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news/
+          git commit -m "$msg"
+          git push origin HEAD:master
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::Pages build request failed"
