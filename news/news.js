@@ -10,7 +10,7 @@
   var LANG_KEY = "gg-news-lang";
   /* The Brevo double-opt-in form of the newsletter. The maintainer pastes its URL in
      here; while it is empty the sign-up box stays hidden (nothing to sign up to). */
-  var NEWSLETTER_FORM = "";
+  var NEWSLETTER_FORM = "https://93197f20.sibforms.com/v2/serve/MUIFAJIeoIrvDdY19dv_TEbStBJmHoj101QPTa8z138AZCvlU0jZpYzdQqV0kn0RhTlP-KSZWRJwFoYrPm64bO3TER3Wcjtui8z-SRaEJqRk0QcnLgzlXzLJCFf2PrTQExkxTWbSsIrpSWyPAlPDJcFAHwPkkoU1qsH7TTV0Hf5YIFkx5UqBWviBG-JrLMXxowl5lmM1rSlnDC2CNA==";
   // Header, subscribe box and the like: one data attribute per string in news-core.js.
   var TEXTS = {
     "[data-news-intro]": "intro",
