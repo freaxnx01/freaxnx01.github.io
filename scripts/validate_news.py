@@ -39,6 +39,8 @@ BANNED = [
      "names a file"),
 ]
 SHARP_S = (re.compile("ß"), "uses ß — house style is ss")
+# A post is public: anything that looks like a credential anywhere in it blocks the run.
+TOKEN_RE = re.compile(r"sk-ant-|gh[opsu]_[A-Za-z0-9]|github_pat_|x-access-token|AUTHORIZATION|\b(?=[A-Za-z]*[0-9])(?=[0-9]*[A-Za-z])[A-Za-z0-9]{32,}\b")
 USER_AGENT = "freax-games-news-validator"
 
 
@@ -118,6 +120,9 @@ def check(old: list[dict], new: list[dict], run_date: str, card_slugs: set[str],
     fresh = [p for p in new if isinstance(p, dict) and p.get("id") not in before]
     if len(fresh) > MAX_NEW:
         errors.append(f"{len(fresh)} new posts (max {MAX_NEW})")
+    for post in fresh:
+        if TOKEN_RE.search(json.dumps(post, ensure_ascii=False)):
+            errors.append(f"{post.get('id')}: contains something that looks like a token")
 
     games: set[str] = set()
     for post in fresh:

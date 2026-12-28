@@ -228,3 +228,18 @@ def test_cli_fails_and_prints_the_errors(tmp_path):
     done = cli(tmp_path, OLD, [post(play=None, game="no-such-game")] + OLD)
     assert done.returncode == 1
     assert "no-such-game" in done.stdout + done.stderr
+
+
+def test_token_in_text_fails():
+    bad = post(text={"de": "Schau: sk-ant-oat01-abc", "en": "Look"})
+    assert any("token" in e for e in check([bad] + OLD))
+
+
+def test_token_in_play_url_fails():
+    bad = post(play="https://geography-quiz.freax.games/?t=ghs_abcdefghijklmnop")
+    assert any("token" in e for e in check([bad] + OLD))
+
+
+def test_long_hex_run_fails():
+    bad = post(text={"de": "Code 0123456789abcdef0123456789abcdef", "en": "x"})
+    assert any("token" in e for e in check([bad] + OLD))
