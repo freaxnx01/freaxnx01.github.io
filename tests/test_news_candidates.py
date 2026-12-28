@@ -1,4 +1,5 @@
 """Tests for scripts/news_candidates.py — changelog entries worth a news post. No network."""
+import json
 import sys
 from pathlib import Path
 
@@ -137,6 +138,114 @@ def test_card_repos_covers_the_hub_and_names_the_repos():
     assert repos["tschau-sepp"] == "game-tschau-sepp"
     assert repos["rhyflitzer"] == "game-rhyflitzer", "its own domain still means game-<slug>"
     assert len(repos) > 20
+
+
+def test_card_sources_data_changelog_overrides_repo_and_path():
+    sources = nc.card_sources((ROOT / "index.html").read_text())
+    zurich = sources["rhyflitzer-zuerich"]
+    assert zurich["repo"] == "game-rhyflitzer"
+    assert zurich["path"] == "poc/webgpu-zuerich/CHANGELOG.md"
+    assert zurich["beta"] is True
+    assert sources["rhyflitzer"]["path"] == "CHANGELOG.md", \
+        "the root changelog belongs to the main card only"
+
+
+def test_card_sources_default_is_root_changelog():
+    sources = nc.card_sources((ROOT / "index.html").read_text())
+    assert sources["tschau-sepp"] == {"repo": "game-tschau-sepp",
+                                      "path": "CHANGELOG.md", "beta": False}
+    assert len(sources) > 20
+
+
+def test_entry_hash_is_short_and_depends_on_game_and_text():
+    first = nc.entry_hash("rhyflitzer", "Plane at the airfield")
+    assert len(first) == 12 and first.isalnum()
+    assert first == nc.entry_hash("rhyflitzer", "Plane at the airfield")
+    assert first != nc.entry_hash("halberdia", "Plane at the airfield")
+    assert first != nc.entry_hash("rhyflitzer", "Plane at the airfield!")
+
+
+def test_load_state_of_a_missing_file_is_empty(tmp_path):
+    assert nc.load_state(tmp_path / "nope.json") == {"last_run": None, "seen": {}}
+
+
+def test_load_state_reads_last_run_and_seen(tmp_path):
+    path = tmp_path / "auto-state.json"
+    path.write_text(json.dumps({"last_run": "2026-12-20", "seen": {"abc123abc123": "2026-12-20"}}))
+    assert nc.load_state(path) == {"last_run": "2026-12-20",
+                                   "seen": {"abc123abc123": "2026-12-20"}}
+
+
+def test_load_state_of_a_broken_file_is_empty(tmp_path):
+    path = tmp_path / "auto-state.json"
+    path.write_text("{not json")
+    assert nc.load_state(path) == {"last_run": None, "seen": {}}
+
+
+def one_game(monkeypatch, changelog_md, slug="tschau-sepp"):
+    """Pretend the hub has one card, serving `changelog_md`."""
+    monkeypatch.setattr(nc, "card_sources", lambda page: {
+        slug: {"repo": f"game-{slug}", "path": "CHANGELOG.md", "beta": True}})
+    monkeypatch.setattr(nc, "changelog", lambda repo, path="CHANGELOG.md": changelog_md)
+
+
+def run_json(capsys, *argv):
+    assert nc.main(list(argv)) == 0
+    return json.loads(capsys.readouterr().out)
+
+
+def test_since_last_run_uses_state_date(tmp_path, monkeypatch, capsys):
+    one_game(monkeypatch, OLD_STYLE)
+    state = tmp_path / "auto-state.json"
+    state.write_text(json.dumps({"last_run": "2026-11-20", "seen": {}}))
+    found = run_json(capsys, "--json", "--since-last-run", "--today", "2026-12-28",
+                     "--state", str(state))
+    assert found["tschau-sepp"]["since"] == "2026-11-20"
+    assert found["tschau-sepp"]["beta"] is True
+    assert texts(found["tschau-sepp"]["entries"]) == ["Pause menu with a restart button"], \
+        "the 1.3.0 entries are not newer than the last run"
+
+
+def test_since_last_run_first_run_is_14_days(tmp_path, monkeypatch, capsys):
+    one_game(monkeypatch, OLD_STYLE)
+    found = run_json(capsys, "--json", "--since-last-run", "--today", "2026-11-30",
+                     "--state", str(tmp_path / "nope.json"))
+    assert found["tschau-sepp"]["since"] == "2026-11-16"
+    assert 'New track "Hochrhein" with the wooden bridge' in texts(
+        found["tschau-sepp"]["entries"])
+
+
+def test_seen_hash_is_dropped(tmp_path, monkeypatch, capsys):
+    one_game(monkeypatch, OLD_STYLE)
+    state = tmp_path / "auto-state.json"
+    state.write_text(json.dumps({
+        "last_run": "2026-11-20",
+        "seen": {nc.entry_hash("tschau-sepp", "Pause menu with a restart button"): "2026-12-21"},
+    }))
+    found = run_json(capsys, "--json", "--since-last-run", "--today", "2026-12-28",
+                     "--state", str(state))
+    assert found == {}, "the only entry was offered before"
+
+
+def test_every_entry_carries_its_hash(tmp_path, monkeypatch, capsys):
+    one_game(monkeypatch, OLD_STYLE)
+    found = run_json(capsys, "--json", "--since-last-run", "--today", "2026-12-28",
+                     "--state", str(tmp_path / "nope.json"))
+    entry = found["tschau-sepp"]["entries"][0]
+    assert entry["hash"] == nc.entry_hash("tschau-sepp", entry["text"])
+
+
+def test_entries_capped_at_40_added_first(tmp_path, monkeypatch, capsys):
+    many = ["# Changelog", "", "## [Unreleased]", "", "### Fixed"]
+    many += [f"- Fix number {i}" for i in range(10)]
+    many += ["", "### Added"]
+    many += [f"- Feature number {i}" for i in range(50)]
+    one_game(monkeypatch, "\n".join(many))
+    found = run_json(capsys, "--json", "--since-last-run", "--today", "2026-12-28",
+                     "--state", str(tmp_path / "nope.json"))
+    entries = found["tschau-sepp"]["entries"]
+    assert len(entries) == 40
+    assert {e["section"] for e in entries} == {"Added"}
 
 
 def test_since_for_a_game_is_the_date_of_its_newest_post():
