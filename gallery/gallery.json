@@ -102,6 +102,11 @@
   "halberdia": [
     {
       "type": "image",
+      "src": "gallery/halberdia/industriezeitalter-luft.webp",
+      "caption": "Age of industry: balloons and monoplanes over the redcoats"
+    },
+    {
+      "type": "image",
       "src": "gallery/halberdia/siege.webp",
       "caption": "Trebuchets, catapults and a ram storm a French wall"
     },
