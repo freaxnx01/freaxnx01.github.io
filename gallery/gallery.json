@@ -35,5 +35,77 @@
       "src": "gallery/rhyflitzer-zuerich/view-zurichsee.webp",
       "caption": "Zürichsee from the Opernhaus"
     }
+  ],
+  "halberdia": [
+    {
+      "type": "image",
+      "src": "gallery/halberdia/siege.webp",
+      "caption": "Trebuchets, catapults and a ram storm a French wall"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/savanna.webp",
+      "caption": "Savanna: giraffes and zebras at the water hole"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/ships.webp",
+      "caption": "Warships, transports and fishing boats off the coast, with the Vasa"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/winter.webp",
+      "caption": "A Swiss village in winter"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/hedgehog.webp",
+      "caption": "Confederate pikemen form a hedgehog against Habsburg cavalry"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/oasis.webp",
+      "caption": "Desert: Ottomans and Poles share an oasis"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/shield-wall.webp",
+      "caption": "Vikings against Saxons"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/night.webp",
+      "caption": "Night falls over a French village"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/redcoats.webp",
+      "caption": "1815: redcoats against French grenadiers"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/mountain-pass.webp",
+      "caption": "Two towns at a mountain pass"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/castle.webp",
+      "caption": "Knights ride out from a French castle"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/farm.webp",
+      "caption": "Cows, goats, sheep and hens around the village"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/stonehenge.webp",
+      "caption": "Stonehenge: the wounded recover between the stones"
+    },
+    {
+      "type": "image",
+      "src": "gallery/halberdia/deer.webp",
+      "caption": "Deer at the edge of the wood"
+    }
   ]
 }
