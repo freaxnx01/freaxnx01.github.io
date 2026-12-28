@@ -15,7 +15,7 @@ You write the weekly news for the games hub **freax.games**. The run date is
 
 - `/tmp/candidates.json` — the changelog entries of this week, one object per hub
   slug: `{"since": …, "beta": true|false, "entries": [{"section", "text", "date",
-  "hash", "text_de"?, "text_en"?}]}`.
+  "hash", "text_de"?, "text_en"?}], "images": [{"path", "caption"}]}`.
 - `news/posts.json` — the posts that already exist (newest first). Never publish a
   feature that is already in there.
 - `gallery/gallery.json` — the pictures and videos per hub slug.
@@ -76,11 +76,10 @@ first) and keep the file valid JSON, indented with two spaces.
   start from those words.
 - `beta`: add `"beta": true` when the candidates entry for that slug says
   `"beta": true`, and say in both texts that the game is still a prototype.
-- `images`: zero or one path that already exists in this repo and weighs **less than
-  400 KB**. Take an `"type": "image"` item of that slug from `gallery/gallery.json`
-  that fits the news; otherwise `assets/game-<slug>.png`, and if that file is bigger
-  than 400 KB, `assets/game-<slug>-icon.png`. Check the file size before you use it.
-  No image is better than a wrong one.
+- `images`: zero or one path, taken **only** from the `images` list of that slug in
+  `/tmp/candidates.json` (those files exist and are small enough). Pick the one whose
+  caption fits the news best; a gallery picture beats the card image or the icon.
+  Leave the field out only when that list is empty.
 - `video`: only when `gallery/gallery.json` has a `"youtube"` id for that slug —
   then `https://www.youtube.com/watch?v=<id>`. Otherwise leave the field out.
 - `play`: the `card__play` href of that game's card in `index.html`, unchanged.

@@ -34,6 +34,8 @@ MAX_ENTRIES_PER_GAME = 40
 STATE = REPO / "news" / "auto-state.json"
 EMPTY_STATE = {"last_run": None, "seen": {}}
 DEFAULT_CHANGELOG = "CHANGELOG.md"
+GALLERY = REPO / "gallery" / "gallery.json"
+MAX_IMAGE_BYTES = 400_000
 # The whole <article> this time: data-beta and data-changelog sit on the tag itself.
 CARD_RE = re.compile(r'<article class="card"[^>]*>.*?</article>', re.DOTALL)
 CHANGELOG_RE = re.compile(r'data-changelog="([^":]+):([^"]+)"')
@@ -92,6 +94,22 @@ def by_section(entries: list[dict]) -> dict[str, list[dict]]:
                       key=lambda s: (SECTION_ORDER.index(s) if s in SECTION_ORDER
                                      else len(SECTION_ORDER), s))
     return {s: [e for e in entries if e["section"] == s] for s in sections}
+
+
+def usable_images(slug: str, gallery: dict, root: Path = REPO) -> list[dict]:
+    """Images of that game a post may use: they exist and weigh less than 400 KB.
+
+    The autopilot has no shell to check sizes, so the list it gets is pre-filtered.
+    """
+    paths = [(i["src"], i.get("caption", "")) for i in gallery.get(slug, [])
+             if i.get("type") == "image" and i.get("src")]
+    paths += [(f"assets/game-{slug}.png", ""), (f"assets/game-{slug}-icon.png", "")]
+    usable = []
+    for path, caption in paths:
+        file = root / path
+        if file.is_file() and file.stat().st_size < MAX_IMAGE_BYTES:
+            usable.append({"path": path, "caption": caption})
+    return usable
 
 
 def card_repos(index_html: str) -> dict[str, str]:
@@ -198,6 +216,7 @@ def main(argv=None) -> int:
     posts = load_posts()
     sources = card_sources((REPO / "index.html").read_text())
     slugs = args.game or sorted(sources)
+    gallery = json.loads(GALLERY.read_text()) if GALLERY.is_file() else {}
 
     result = {}
     for slug in slugs:
@@ -216,7 +235,8 @@ def main(argv=None) -> int:
         # gets its turn.
         entries = cap([e for e in entries if e["hash"] not in state["seen"]])
         if entries:
-            result[slug] = {"since": since, "beta": source["beta"], "entries": entries}
+            result[slug] = {"since": since, "beta": source["beta"], "entries": entries,
+                            "images": usable_images(slug, gallery)}
 
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

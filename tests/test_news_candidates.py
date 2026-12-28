@@ -257,3 +257,26 @@ def test_since_for_a_game_is_the_date_of_its_newest_post():
     assert nc.since_for("tschau-sepp", posts, "2026-10-01") == "2026-12-10"
     assert nc.since_for("neon-pong", posts, "2026-10-01") == "2026-10-01"
     assert nc.since_for("tschau-sepp", [], "2026-10-01") == "2026-10-01"
+
+
+def test_usable_images_lists_gallery_images_under_the_size_limit(tmp_path):
+    (tmp_path / "gallery" / "g").mkdir(parents=True)
+    (tmp_path / "assets").mkdir()
+    (tmp_path / "gallery" / "g" / "small.webp").write_bytes(b"x" * 1000)
+    (tmp_path / "gallery" / "g" / "big.webp").write_bytes(b"x" * 500_000)
+    (tmp_path / "assets" / "game-g-icon.png").write_bytes(b"x" * 1000)
+    gallery = {"g": [
+        {"type": "image", "src": "gallery/g/small.webp", "caption": "Start"},
+        {"type": "image", "src": "gallery/g/big.webp"},
+        {"type": "image", "src": "gallery/g/missing.webp"},
+        {"type": "video", "youtube": "abc"},
+    ]}
+    images = nc.usable_images("g", gallery, root=tmp_path)
+    assert images == [
+        {"path": "gallery/g/small.webp", "caption": "Start"},
+        {"path": "assets/game-g-icon.png", "caption": ""},
+    ]
+
+
+def test_usable_images_of_an_unknown_slug_is_empty(tmp_path):
+    assert nc.usable_images("nope", {}, root=tmp_path) == []
