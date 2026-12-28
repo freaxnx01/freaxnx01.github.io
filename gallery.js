@@ -7,6 +7,8 @@
 
   var THUMB = /^assets\/game-(.+)-icon\.png$/;
   var YT_ID = /^[A-Za-z0-9_-]{6,20}$/;
+  // A video file of this repo: relative path only, so it never contacts another host.
+  var MP4 = /^gallery\/[A-Za-z0-9_\/-]+\.mp4$/;
 
   // "assets/game-kit-racer-icon.png" -> "kit-racer"; anything else -> null.
   function slugOf(src) {
@@ -29,6 +31,10 @@
     }
     if (raw.type === "video") {
       if (!text(raw.poster)) return null;
+      if (raw.src !== undefined) {
+        if (!MP4.test(text(raw.src))) return null;
+        return { type: "video", src: raw.src, poster: raw.poster, caption: text(raw.caption) };
+      }
       if (typeof raw.youtube !== "string" || !YT_ID.test(raw.youtube)) return null;
       return {
         type: "video",

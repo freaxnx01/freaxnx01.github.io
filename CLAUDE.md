@@ -63,7 +63,10 @@ extra items, the card's own screenshot is always item 1. Images live in
 video is `{"type":"video","youtube":"<id>","poster","caption"}` — the `poster` is a file
 in this repo and mandatory, because YouTube's own thumbnail would already contact Google.
 The `youtube-nocookie.com` iframe is created only on a click on the play button and is
-removed again on next/previous/close; `/privacy/` explains that. A card without an entry
+removed again on next/previous/close; `/privacy/` explains that. A self-hosted clip is
+`{"type":"video","src":"gallery/<slug>/x.mp4","poster","caption"}` (H.264, keep it short and
+small — it lives in git). A click on a picture goes one item on and stops at the last; a
+click on a video poster plays it. A card without an entry
 opens as a single image, and a broken `gallery.json` changes nothing. Cards with a
 gallery show a `🖼 N` tag. Screenshots of WebGPU prototypes come from a maintainer
 session (GPU browser), like the hub screenshots.

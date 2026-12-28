@@ -81,6 +81,19 @@
     var block = document.createElement("div");
     block.className = "lightbox__video";
 
+    // Our own mp4: the browser's player, nothing is downloaded before play.
+    if (item.src) {
+      var video = document.createElement("video");
+      video.src = item.src;
+      video.poster = item.poster;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.setAttribute("aria-label", item.caption || "Video");
+      block.appendChild(video);
+      return block;
+    }
+
     var poster = document.createElement("img");
     poster.className = "lightbox__poster";
     poster.src = item.poster;
@@ -104,6 +117,7 @@
       block.appendChild(frame);
     });
     block.appendChild(play);
+    poster.addEventListener("click", function () { play.click(); });
     return block;
   }
 
@@ -145,6 +159,7 @@
       img.alt = item.caption;
     }
     caption.textContent = item.caption;
+    img.classList.toggle("lightbox__img--next", i < items.length - 1);
 
     var many = items.length > 1;
     if (counter) {
@@ -219,6 +234,8 @@
     });
   }
 
+  // A click on the picture goes one on; show() ignores the step past the end.
+  img.addEventListener("click", function () { step(1); });
   if (prevBtn) prevBtn.addEventListener("click", function () { step(-1); });
   if (nextBtn) nextBtn.addEventListener("click", function () { step(1); });
 
@@ -248,6 +265,8 @@
   document.addEventListener("keydown", function (e) {
     if (!overlay.classList.contains("is-open")) return;
     if (e.key === "Escape") close();
+    // On a focused video player the arrow keys seek.
+    if (e.target && e.target.tagName === "VIDEO") return;
     if (e.key === "ArrowRight") step(1);
     if (e.key === "ArrowLeft") step(-1);
   });
