@@ -1,4 +1,31 @@
 {
+  "rhyflitzer": [
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer/holzbruecke-aussen.webp",
+      "caption": "Holzbrücke Bad Säckingen across the Rhine"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer/helikopter-rhein.webp",
+      "caption": "Helicopter over the Rhine"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer/smile-kreisel.webp",
+      "caption": "The Smile roundabout"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer/maehdrescher-feld.webp",
+      "caption": "Combine harvester in the fields of the Sisslerfeld"
+    },
+    {
+      "type": "image",
+      "src": "gallery/rhyflitzer/dsm-sisseln.webp",
+      "caption": "DSM Sisseln and its chimney"
+    }
+  ],
   "rhyflitzer-zuerich": [
     {
       "type": "image",
