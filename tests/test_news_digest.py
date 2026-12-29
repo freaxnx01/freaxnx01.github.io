@@ -171,6 +171,43 @@ def test_digest_html_of_an_unknown_game_falls_back_to_the_hub():
     assert 'href="https://freax.games/"' in news_digest.digest_html([post])
 
 
+# --- UTM tags ---
+
+def test_with_utm_tags_a_game_link():
+    assert news_digest.with_utm("https://tschau-sepp.freax.games/", "news-2026-12-12") == (
+        "https://tschau-sepp.freax.games/"
+        "?utm_source=newsletter&utm_medium=email&utm_campaign=news-2026-12-12")
+
+
+def test_with_utm_keeps_query_and_anchor():
+    assert news_digest.with_utm(
+        "https://geography-quiz.freax.games/?go=same-places", "c") == (
+        "https://geography-quiz.freax.games/?go=same-places"
+        "&utm_source=newsletter&utm_medium=email&utm_campaign=c")
+    assert news_digest.with_utm("https://freax.games/news/#post-1", "c") == (
+        "https://freax.games/news/"
+        "?utm_source=newsletter&utm_medium=email&utm_campaign=c#post-1")
+
+
+def test_with_utm_leaves_youtube_alone():
+    url = "https://www.youtube.com/watch?v=tGSdWUjFgFU"
+    assert news_digest.with_utm(url, "c") == url
+
+
+def test_digest_html_with_campaign_tags_play_more_and_hub_links():
+    html = news_digest.digest_html([GEO, VIDEO_POST], cards={}, campaign="news-x")
+    tag = "utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=news-x"
+    assert f'href="https://geography-quiz.freax.games/?go=same-places&amp;{tag}"' in html
+    assert f'href="https://freax.games/news/?{tag}#{GEO["id"]}"' in html
+    assert f'href="https://freax.games/?{tag}"' in html, "footer hub link"
+    assert 'href="https://www.youtube.com/watch?v=tGSdWUjFgFU"' in html
+    assert "{{ unsubscribe }}" in html
+
+
+def test_digest_html_without_campaign_has_no_utm():
+    assert "utm_" not in news_digest.digest_html([GEO, SEPP, HUB])
+
+
 # --- subject ---
 
 def test_subject_singular_names_the_post():
@@ -190,7 +227,7 @@ def test_campaign_payload_keys_and_values():
     assert payload["name"] == f"News {TODAY}"
     assert payload["sender"] == {"name": "freax.games", "email": "news@freax.games"}
     assert payload["subject"] == news_digest.subject([GEO])
-    assert payload["htmlContent"] == news_digest.digest_html([GEO])
+    assert payload["htmlContent"] == news_digest.digest_html([GEO], campaign=f"news-{TODAY}")
     assert payload["recipients"] == {"listIds": [7]}
 
 

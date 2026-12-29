@@ -1,0 +1,38 @@
+name: News stats
+# Monday report on Sunday's newsletter: Brevo's numbers as one ntfy push.
+# No campaign in the last three days -> no push.
+on:
+  schedule:
+    - cron: "0 7 * * 1"   # Monday 07:00 UTC = 08:00 in Zurich (09:00 in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the newsletter statistics
+        env:
+          BREVO_STATS_API_KEY: ${{ secrets.BREVO_STATS_API_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LIST_ID: ${{ secrets.BREVO_LIST_ID }}
+        run: python3 scripts/news_stats.py | tee /tmp/stats.txt
+
+      - name: Push to ntfy
+        if: always()
+        env:
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          msg=$(head -1 /tmp/stats.txt 2>/dev/null || true)
+          if [ "$msg" = "no campaign this week" ] && [ "${{ job.status }}" = "success" ]; then
+            echo "No newsletter in the last three days, nothing to report."
+            exit 0
+          fi
+          python3 scripts/ntfy_notify.py --title "Newsletter-Statistik" --message "$msg" \
+            --status "${{ job.status }}" --click "$RUN_URL"

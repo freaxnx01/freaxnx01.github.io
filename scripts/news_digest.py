@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -70,6 +71,21 @@ STYLE = {
     "more": "color:#2f6df6;",
     "footer": "margin:0;font-size:12px;color:#77788a;line-height:1.6;",
 }
+
+
+def with_utm(url: str, campaign: str) -> str:
+    """The link tagged so Umami can tell newsletter visits apart; YouTube stays as it is."""
+    parts = urllib.parse.urlsplit(url)
+    if "youtube.com" in parts.netloc or "youtu.be" in parts.netloc:
+        return url
+    tags = urllib.parse.urlencode({"utm_source": "newsletter", "utm_medium": "email",
+                                   "utm_campaign": campaign})
+    query = f"{parts.query}&{tags}" if parts.query else tags
+    return urllib.parse.urlunsplit(parts._replace(query=query))
+
+
+def _tag(url: str, campaign: str | None) -> str:
+    return with_utm(url, campaign) if campaign else url
 
 
 def card_links(index_html: str | None = None) -> dict[str, str]:
@@ -131,8 +147,8 @@ def _picture_html(post: dict, video: str, video_id: str | None) -> str:
             f'style="{STYLE["img"]}"></a>')
 
 
-def _post_html(post: dict, cards: dict[str, str]) -> str:
-    anchor = f"{SITE}/news/#{post.get('id', '')}"
+def _post_html(post: dict, cards: dict[str, str], campaign: str | None = None) -> str:
+    anchor = _tag(f"{SITE}/news/#{post.get('id', '')}", campaign)
     out = [f'<tr><td style="{STYLE["post"]}">']
     # A prototype says so in the heading, like the 🧪 Beta badge on the news page.
     suffix = htmllib.escape(BETA_SUFFIX) if post.get("beta") else ""
@@ -151,7 +167,7 @@ def _post_html(post: dict, cards: dict[str, str]) -> str:
                       f'style="{STYLE["more"]}">{TEXT["video"]}</a>')
     out.append(
         f'<p style="{STYLE["text"]}">'
-        f'<a href="{htmllib.escape(_play_url(post, cards), quote=True)}" '
+        f'<a href="{htmllib.escape(_tag(_play_url(post, cards), campaign), quote=True)}" '
         f'style="{STYLE["play"]}">{TEXT["play"]}</a>'
         f'{video_link}'
         f'&nbsp;&nbsp;<a href="{htmllib.escape(anchor, quote=True)}" '
@@ -160,10 +176,15 @@ def _post_html(post: dict, cards: dict[str, str]) -> str:
     return "".join(out)
 
 
-def digest_html(posts: list[dict], cards: dict[str, str] | None = None) -> str:
-    """The whole German mail as one HTML document (tables and inline styles)."""
+def digest_html(posts: list[dict], cards: dict[str, str] | None = None,
+                campaign: str | None = None) -> str:
+    """The whole German mail as one HTML document (tables and inline styles).
+
+    With a campaign name, the links to the hub and the games carry UTM tags.
+    """
     cards = card_links() if cards is None else cards
-    body = "".join(_post_html(post, cards) for post in posts)
+    body = "".join(_post_html(post, cards, campaign) for post in posts)
+    hub = htmllib.escape(_tag(HUB, campaign), quote=True)
     return (
         '<!doctype html>\n<html lang="de"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -180,7 +201,7 @@ def digest_html(posts: list[dict], cards: dict[str, str] | None = None) -> str:
         f'<a href="{UNSUBSCRIBE}" style="{STYLE["more"]}">{TEXT["unsubscribe"]}</a>'
         f'&nbsp;·&nbsp;'
         f'<a href="{PRIVACY}" style="{STYLE["more"]}">{TEXT["privacy"]}</a><br>'
-        f'<a href="{HUB}" style="{STYLE["more"]}">freax.games</a></p></td></tr>'
+        f'<a href="{hub}" style="{STYLE["more"]}">freax.games</a></p></td></tr>'
         '</table></td></tr></table></body></html>'
     )
 
@@ -196,7 +217,7 @@ def campaign_payload(posts: list[dict], list_id: int, today: str) -> dict:
         "name": f"News {today}",
         "sender": dict(SENDER),
         "subject": subject(posts),
-        "htmlContent": digest_html(posts),
+        "htmlContent": digest_html(posts, campaign=f"news-{today}"),
         "recipients": {"listIds": [list_id]},
     }
 
