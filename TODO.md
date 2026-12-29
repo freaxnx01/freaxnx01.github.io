@@ -6,6 +6,7 @@
 - [ ] Onboard game-maze-muncher, game-moki-racer, game-neon-pong, game-nibbles,
       and game-zen-sudoku to the browser-game versioning convention (version.js,
       CHANGELOG.md, cliff.toml, git tag) — they don't have it yet
+- [ ] News page loads video thumbnails straight from YouTube (`i.ytimg.com`, `news/news-core.js:168`), but the privacy page section "Videos (YouTube)" says the preview image is hosted here and nothing goes to YouTube before a click. Either host the thumbnails ourselves or fix the privacy text (de+en). Found 2026-12-29.
 
 ## Newsletter (Brevo, maintainer steps)
 
