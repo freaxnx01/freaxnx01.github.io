@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // Featured games: copies of the grid cards marked data-featured="1|2|3",
+  // Featured games: copies of the grid cards marked data-featured="1|2|3|4",
   // in that order, shown large above the filters. The originals stay in the
   // grid, so filters and the game count are unchanged. Runs before
   // lightbox.js (so the copies open the lightbox and get the "Inspired by"

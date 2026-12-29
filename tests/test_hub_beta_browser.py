@@ -11,6 +11,8 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
 
+from scripts.featured import cards
+
 ROOT = Path(__file__).parent.parent
 POC_URL = "https://rhyflitzer.ch/poc/webgpu-zuerich/"
 BETA_TITLE = "Rhyflitzer Zürich (Beta)"
@@ -80,14 +82,22 @@ def test_rts_beta_card_and_its_short_link(page):
     assert (ROOT / thumb.get_attribute("data-full")).exists()
 
 
-def test_beta_card_is_fourth_in_featured(page):
-    titles = page.locator("#featured .card .card__title").all_inner_texts()
-    assert [t.strip() for t in titles] == [
-        "Rhyflitzer – Map Madness", "Barrel Blast", "Tschau Sepp", BETA_TITLE]
-    fourth = page.locator("#featured .card").nth(3)
-    assert fourth.locator(".badge--beta").count() == 1
+def picks():
+    """The marked cards of index.html in display order (they change, see the featured skill)."""
+    marked = [c for c in cards((ROOT / "index.html").read_text()) if c["featured"]]
+    return sorted(marked, key=lambda c: c["featured"])
 
 
+def test_featured_shows_the_marked_cards_in_order(page):
+    want = picks()
+    assert [c["featured"] for c in want] == list(range(1, len(want) + 1)) and 1 <= len(want) <= 4
+    shown = page.locator("#featured .card")
+    assert [t.strip() for t in shown.locator(".card__title").all_inner_texts()] == [c["title"] for c in want]
+    for n, c in enumerate(want):
+        assert shown.nth(n).locator(".badge--beta").count() == int(c["beta"]), c["slug"]
+
+
+@pytest.mark.skipif(len(picks()) != 4, reason="the 2x2 block is only for exactly four picks")
 def test_four_featured_cards_form_a_two_by_two_grid(browser, base_url):
     page = browser.new_page(viewport={"width": 1280, "height": 900})
     page.goto(f"{base_url}/index.html")

@@ -24,8 +24,9 @@ Every card also gets a short path `freax.games/<name>/`, a redirect stub generat
 commit the stubs with the card.
 
 The **Featured** row above the filters shows copies of the cards marked
-`data-featured="1|2|3"` (the number is the order); `featured.js` builds it, and it
-hides while a search or filter is active. Change the picks by moving the attribute.
+`data-featured="1|2|3|4"` (the number is the order, at most 4); `featured.js` builds it,
+and it hides while a search or filter is active. Choose and change the picks with the
+`featured` skill (`scripts/featured.py report` / `set`).
 
 Playable **prototypes** get a normal card marked `data-beta="true"`, with the `🧪 Beta`
 badge and a `.card__note` line saying what is still missing. `filter.js` has the
