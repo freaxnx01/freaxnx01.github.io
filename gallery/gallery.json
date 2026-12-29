@@ -101,6 +101,12 @@
   ],
   "halberdia": [
     {
+      "type": "video",
+      "youtube": "mr1CGl8UryM",
+      "poster": "gallery/halberdia/trailer.webp",
+      "caption": "Trailer: thirteen peoples, from the shield wall to the age of industry"
+    },
+    {
       "type": "image",
       "src": "gallery/halberdia/industriezeitalter-luft.webp",
       "caption": "Age of industry: balloons and monoplanes over the redcoats"
