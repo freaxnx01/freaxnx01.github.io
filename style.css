@@ -94,6 +94,13 @@ body {
   max-width: 60ch;
 }
 
+/* Heading of the full game list, above search and filters */
+.hub__all-title {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  margin: 0 0 1.1rem;
+}
+
 /* Mode filter */
 .hub__filters {
   margin-bottom: 2rem;
@@ -372,8 +379,23 @@ body {
 }
 .card__play:hover { filter: brightness(1.1); }
 
-/* Featured: the cards marked data-featured, large, above the filters */
-.featured { margin: 0 0 2.5rem; }
+/* Featured: the cards marked data-featured, large, above the filters. A tinted
+   band over the full page width sets the picks apart from the hub below. */
+body { overflow-x: clip; } /* 100vw includes the scrollbar */
+.featured {
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 2.75rem;
+  padding: 1.75rem 0 2.25rem;
+}
+.featured::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  border-block: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+}
 .featured[hidden] { display: none; }
 .featured__title {
   font-family: var(--mono);
