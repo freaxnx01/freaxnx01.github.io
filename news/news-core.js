@@ -40,6 +40,7 @@
         "abmelden kannst Du in jeder Mail mit einem Klick.",
       mailFrame: "Newsletter-Anmeldung",
       mailPrivacy: "Datenschutz",
+      mailJump: "✉ Newsletter abonnieren",
     },
     en: {
       play: "Play it",
@@ -56,6 +57,7 @@
         "an unsubscribe link. The mails are written in German.",
       mailFrame: "Newsletter sign-up",
       mailPrivacy: "Privacy",
+      mailJump: "✉ Get the newsletter",
     },
   };
 

@@ -348,13 +348,29 @@ def test_hub_header_links_to_the_news_page_and_the_feeds(browser, base):
 
 # --- Task 7: newsletter sign-up box and the privacy page ---
 
+FORM_CONSTANT = re.compile(r'NEWSLETTER_FORM = "[^"]*"')
+
+
+def news_js_with_form(url):
+    """news.js as served, with NEWSLETTER_FORM set to url ("" = no form yet)."""
+    source = (ROOT / "news" / "news.js").read_text()
+    assert FORM_CONSTANT.search(source), "news.js must keep the NEWSLETTER_FORM constant"
+    return FORM_CONSTANT.sub(f'NEWSLETTER_FORM = "{url}"', source)
+
+
+def serve_news_js(source):
+    return ("**/news/news.js", lambda r: r.fulfill(
+        status=200, content_type="text/javascript", body=source))
+
+
 def test_newsletter_box_hidden_while_no_form_url_is_set(browser, base):
-    page, errors = open_news(browser, base)
+    page, errors = open_news(browser, base, routes=[serve_news_js(news_js_with_form(""))])
     page.wait_for_selector(".news-post")
     assert page.locator("#news-newsletter").count() == 1, "the box is in the markup"
     assert page.is_hidden("#news-newsletter"), \
         "without NEWSLETTER_FORM the sign-up box stays hidden"
     assert page.locator("#news-newsletter iframe").count() == 0
+    assert page.is_hidden("[data-news-mail-jump]"), "no header link to a hidden box"
     assert errors == []
     page.close()
 
@@ -362,12 +378,8 @@ def test_newsletter_box_hidden_while_no_form_url_is_set(browser, base):
 def test_newsletter_box_shows_the_form_once_the_url_is_set(browser, base):
     """The maintainer only fills NEWSLETTER_FORM in; nothing else changes."""
     form = "https://example.test/brevo-form"
-    source = (ROOT / "news" / "news.js").read_text().replace(
-        'NEWSLETTER_FORM = ""', f'NEWSLETTER_FORM = "{form}"')
-    assert f'NEWSLETTER_FORM = "{form}"' in source, "news.js must keep the empty constant"
     routes = [
-        ("**/news/news.js", lambda r: r.fulfill(
-            status=200, content_type="text/javascript", body=source)),
+        serve_news_js(news_js_with_form(form)),
         (f"{form}*", lambda r: r.fulfill(
             status=200, content_type="text/html", body="<!doctype html><title>form</title>")),
     ]
@@ -378,6 +390,10 @@ def test_newsletter_box_shows_the_form_once_the_url_is_set(browser, base):
     assert frame.get_attribute("loading") == "lazy"
     assert frame.get_attribute("title")
     assert page.get_attribute("#news-newsletter a[href='/privacy/']", "href") == "/privacy/"
+    jump = page.locator("[data-news-mail-jump]")
+    assert jump.is_visible(), "the header links down to the sign-up box"
+    assert jump.get_attribute("href") == "#news-newsletter"
+    assert "Newsletter" in jump.inner_text()
     assert errors == []
     page.close()
 

@@ -18,6 +18,7 @@
     "[data-news-mail-title]": "mailTitle",
     "[data-news-mail-text]": "mailText",
     "[data-news-mail-privacy]": "mailPrivacy",
+    "[data-news-mail-jump]": "mailJump",
   };
   var buttons = { de: document.getElementById("news-lang-de"),
                   en: document.getElementById("news-lang-en") };
@@ -83,6 +84,9 @@
     var box = document.getElementById("news-newsletter");
     if (!box || !NEWSLETTER_FORM) return;
     box.hidden = false;
+    // The box sits below every post; the header link is how visitors find it.
+    document.querySelectorAll("[data-news-mail-jump], [data-news-mail-jump-sep]")
+      .forEach(function (el) { el.hidden = false; });
     var slot = box.querySelector("[data-news-mail-frame]");
     if (!slot) return;
     var frame = slot.querySelector("iframe");
