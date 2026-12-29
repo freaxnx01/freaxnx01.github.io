@@ -40,7 +40,7 @@ PRIVACY = f"{SITE}/privacy/"
 HUB = f"{SITE}/"
 TEXT = {
     "heading": "Neu auf freax.games",
-    "intro": "Das ist diese Woche neu in den Spielen:",
+    "intro": "Das gibt es diese Woche zu entdecken:",
     "play": "▶ Jetzt spielen",
     "more": "Mehr lesen",
     "video": "Video ansehen",
