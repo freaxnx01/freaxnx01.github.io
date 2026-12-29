@@ -22,7 +22,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from build_news import BETA_SUFFIX, POSTS, escape_and_bold
+from build_news import BETA_SUFFIX, POSTS, escape_and_bold, youtube_id
 from hubsite import SITE
 from make_short_links import short_links
 
@@ -31,6 +31,8 @@ API = "https://api.brevo.com/v3/emailCampaigns"
 SENDER = {"name": "freax.games", "email": "news@freax.games"}
 DAYS = 7
 IMAGE_WIDTH = 560
+# YouTube's 1280x720 still: 16:9 without the black bars of hqdefault.
+THUMBNAIL = "https://i.ytimg.com/vi/{id}/maxresdefault.jpg"
 TIMEOUT = 30
 # Brevo replaces this placeholder with the recipient's unsubscribe link.
 UNSUBSCRIBE = "{{ unsubscribe }}"
@@ -41,6 +43,7 @@ TEXT = {
     "intro": "Was es diese Woche Neues gibt in den Spielen:",
     "play": "▶ Jetzt spielen",
     "more": "Mehr lesen",
+    "video": "Video ansehen",
     "subject_one": "Neu auf freax.games: {title}",
     "subject_many": "Neu auf freax.games: {count} Neuigkeiten",
     "footer": "Du bekommst diese Mail, weil Du den Newsletter von freax.games "
@@ -114,6 +117,20 @@ def _german_date(iso: str) -> str:
         return str(iso)
 
 
+def _picture_html(post: dict, video: str, video_id: str | None) -> str:
+    """The post's first image; without one, the video's thumbnail linking the video."""
+    images = post.get("images") or []
+    if images:
+        url = htmllib.escape(f"{SITE}/{str(images[0]).lstrip('/')}", quote=True)
+        return f'<img src="{url}" width="{IMAGE_WIDTH}" alt="" style="{STYLE["img"]}">'
+    if not video_id:
+        return ""
+    thumb = htmllib.escape(THUMBNAIL.format(id=video_id), quote=True)
+    return (f'<a href="{htmllib.escape(video, quote=True)}">'
+            f'<img src="{thumb}" width="{IMAGE_WIDTH}" alt="{TEXT["video"]}" '
+            f'style="{STYLE["img"]}"></a>')
+
+
 def _post_html(post: dict, cards: dict[str, str]) -> str:
     anchor = f"{SITE}/news/#{post.get('id', '')}"
     out = [f'<tr><td style="{STYLE["post"]}">']
@@ -125,15 +142,18 @@ def _post_html(post: dict, cards: dict[str, str]) -> str:
                f'{htmllib.escape(_german_date(post.get("date", "")))}</p>')
     for para in _de(post.get("text")).split("\n\n"):
         out.append(f'<p style="{STYLE["text"]}">{escape_and_bold(para)}</p>')
-    images = post.get("images") or []
-    if images:
-        url = htmllib.escape(f"{SITE}/{str(images[0]).lstrip('/')}", quote=True)
-        out.append(f'<img src="{url}" width="{IMAGE_WIDTH}" alt="" '
-                   f'style="{STYLE["img"]}">')
+    video = str(post.get("video") or "")
+    video_id = youtube_id(video)
+    out.append(_picture_html(post, video, video_id))
+    video_link = ""
+    if video_id:
+        video_link = (f'&nbsp;&nbsp;<a href="{htmllib.escape(video, quote=True)}" '
+                      f'style="{STYLE["more"]}">{TEXT["video"]}</a>')
     out.append(
         f'<p style="{STYLE["text"]}">'
         f'<a href="{htmllib.escape(_play_url(post, cards), quote=True)}" '
         f'style="{STYLE["play"]}">{TEXT["play"]}</a>'
+        f'{video_link}'
         f'&nbsp;&nbsp;<a href="{htmllib.escape(anchor, quote=True)}" '
         f'style="{STYLE["more"]}">{TEXT["more"]}</a></p>')
     out.append("</td></tr>")

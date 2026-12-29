@@ -105,6 +105,42 @@ def test_digest_html_uses_the_first_image_absolute():
     assert "2026-12-12-geo-2.webp" not in html, "only the first image belongs in the mail"
 
 
+VIDEO_POST = {
+    "id": "2026-12-11-jets",
+    "date": "2026-12-11",
+    "game": "rhyflitzer",
+    "title": {"de": "Neue Jets", "en": "New jets"},
+    "text": {"de": "Flieg.", "en": "Fly."},
+    "video": "https://www.youtube.com/watch?v=tGSdWUjFgFU",
+}
+
+
+def test_digest_html_shows_the_video_thumbnail_when_a_post_has_no_image():
+    html = news_digest.digest_html([VIDEO_POST], cards={})
+    thumb = 'src="https://i.ytimg.com/vi/tGSdWUjFgFU/maxresdefault.jpg"'
+    assert thumb in html
+    # the thumbnail itself opens the video
+    link = html.index('href="https://www.youtube.com/watch?v=tGSdWUjFgFU"')
+    assert link < html.index(thumb)
+
+
+def test_digest_html_links_the_video():
+    html = news_digest.digest_html([VIDEO_POST], cards={})
+    assert "Video ansehen" in html
+
+
+def test_digest_html_prefers_the_post_image_over_the_video_thumbnail():
+    post = dict(VIDEO_POST, images=["news/img/2026-12-11-jets.webp"])
+    html = news_digest.digest_html([post], cards={})
+    assert "https://freax.games/news/img/2026-12-11-jets.webp" in html
+    assert "i.ytimg.com" not in html
+    assert "Video ansehen" in html
+
+
+def test_digest_html_without_video_has_no_video_link():
+    assert "Video ansehen" not in news_digest.digest_html([SEPP], cards={})
+
+
 def test_digest_html_links_the_post_anchor():
     html = news_digest.digest_html([GEO, SEPP])
     assert f'href="https://freax.games/news/#{GEO["id"]}"' in html
