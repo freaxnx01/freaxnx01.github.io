@@ -1,0 +1,66 @@
+name: News to Bluesky
+# Mirrors new hub news posts (dated from 2026-12-31 on) to @freax.games on Bluesky.
+# Stateless: the account's own feed tells the script what is already posted.
+# Schedule: one hour after the news autopilot (Saturday 09:00 UTC). The autopilot
+# pushes with the workflow token, which does not trigger the push event, so the
+# schedule is what catches its posts; the push trigger covers posts pushed by hand.
+# Needs the secret BLUESKY_APP_PASSWORD; without it the run is a dry run.
+on:
+  schedule:
+    - cron: "0 10 * * 6"   # Saturday 10:00 UTC = 11:00 in Zurich (12:00 in summer)
+  push:
+    branches: [master]
+    paths: [news/posts.json]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the posts, publish nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: news-bluesky
+  cancel-in-progress: false
+
+jobs:
+  bluesky:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post to Bluesky
+        env:
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          set -o pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/news_bluesky.py --dry-run | tee /tmp/bluesky.txt
+            echo "Probelauf, nichts gepostet." > /tmp/bluesky-mode.txt
+          elif [ -z "$BLUESKY_APP_PASSWORD" ]; then
+            echo "::notice::BLUESKY_APP_PASSWORD not set yet; dry run instead"
+            python3 scripts/news_bluesky.py --dry-run | tee /tmp/bluesky.txt
+            echo "Bluesky noch nicht eingerichtet, nichts gepostet." > /tmp/bluesky-mode.txt
+          else
+            python3 scripts/news_bluesky.py | tee /tmp/bluesky.txt
+            echo "" > /tmp/bluesky-mode.txt
+          fi
+
+      - name: Push to ntfy
+        if: always()
+        env:
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          posted=$(grep -c '^Posted ' /tmp/bluesky.txt 2>/dev/null || true)
+          would=$(grep -c '^Would post ' /tmp/bluesky.txt 2>/dev/null || true)
+          if [ "${posted:-0}" -gt 0 ]; then msg="$posted Post(s) auf Bluesky."
+          elif [ "${would:-0}" -gt 0 ]; then msg="$would Post(s) wären fällig."
+          else msg="Nichts fällig."; fi
+          msg="$(cat /tmp/bluesky-mode.txt 2>/dev/null) $msg"
+          python3 scripts/ntfy_notify.py --title "News auf Bluesky" --message "$msg" \
+            --status "${{ job.status }}" --click "$RUN_URL"

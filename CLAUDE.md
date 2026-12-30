@@ -55,6 +55,13 @@ prints it. The sign-up box on `/news/` appears once `NEWSLETTER_FORM` in
 `news/news.js` holds the Brevo form URL. The newsletter and the hosting are explained
 on `/privacy/` (DE + EN) — keep that page in step with what we actually use.
 
+`scripts/news_bluesky.py` mirrors posts dated from 2026-12-31 on to Bluesky
+(@freax.games): German text plus a link card to `https://freax.games/news/#<id>`, oldest
+first, at most 5 per run. It is stateless: the account's own feed shows what is already
+posted. The workflow `news-bluesky.yml` runs Saturday 10:00 UTC (an hour after
+`news-auto`), on pushes of `news/posts.json` and by hand (`dry_run`). It needs the secret
+`BLUESKY_APP_PASSWORD`; without it the run is a dry run. `--dry-run` prints only.
+
 ## Gallery
 
 A card's thumbnail opens the lightbox as a gallery (arrows, thumbnail strip, counter):
