@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build_news import atom, card_slugs, load_posts, validate  # noqa: E402
 
 ATOM = "{http://www.w3.org/2005/Atom}"
-SLUGS = {"geography-quiz", "barrel-shooter"}
+SLUGS = {"geography-quiz", "barrel-blast"}
 
 
 def post(**over):
@@ -163,7 +163,7 @@ def test_image_too_heavy(tmp_path, monkeypatch):
 def test_atom_de(tmp_path):
     posts = [
         post(images=[webp(tmp_path)], play="https://geography-quiz.freax.games/?go=same-places"),
-        post(id="2026-12-01-barrel-tools", date="2026-12-01", game="barrel-shooter",
+        post(id="2026-12-01-barrel-tools", date="2026-12-01", game="barrel-blast",
              title={"de": "Neue Werkzeuge", "en": "New tools"},
              text={"de": "Kiste & Hammer.", "en": "Crate & hammer."}),
     ]

@@ -228,26 +228,26 @@
       "caption": "On the track"
     }
   ],
-  "barrel-shooter": [
+  "barrel-blast": [
     {
       "type": "image",
-      "src": "gallery/barrel-shooter/1.webp",
+      "src": "gallery/barrel-blast/1.webp",
       "caption": "The barrel pyramid"
     },
     {
       "type": "image",
-      "src": "gallery/barrel-shooter/2.webp",
+      "src": "gallery/barrel-blast/2.webp",
       "caption": "A basketball on its way"
     },
     {
       "type": "image",
-      "src": "gallery/barrel-shooter/3.webp",
+      "src": "gallery/barrel-blast/3.webp",
       "caption": "Barrels start to fall"
     },
     {
       "type": "video",
       "youtube": "XtQbID4lvDE",
-      "poster": "gallery/barrel-shooter/video-vielfalt.webp",
+      "poster": "gallery/barrel-blast/video-vielfalt.webp",
       "caption": "19 ways to knock things over"
     }
   ],

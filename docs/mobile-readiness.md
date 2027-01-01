@@ -12,7 +12,7 @@ Legend: touch `yes` = dedicated touch controls, `tap` = click-only UI that works
 
 | Game | Status | Touch | Manifest | Reload | iOS hint |
 |---|---|---|---|---|---|
-| [Barrel Shooter](https://barrel-shooter.freax.games/) | mobile-ready | yes | yes | yes | yes |
+| [Barrel Blast](https://barrel-blast.freax.games/) | mobile-ready | yes | yes | yes | yes |
 | [Brickfall](https://brickfall.freax.games/) | mobile candidate | yes | no | no | no |
 | [Cluck And Load](https://cluck-and-load.freax.games/) | mobile candidate | yes | no | no | no |
 | [Fruit Frenzy](https://fruit-frenzy.freax.games/) | mobile candidate | yes | no | no | no |
@@ -66,13 +66,13 @@ On the hub, every **mobile-ready** game's card carries `data-mobile="true"` in `
 
 Only mobile-ready and candidate games; the candidates with working touch come first. Item 1 is checked once steering/UI works on touch (code level, not phone-tested); the other three are checked only when found in the code.
 
-### Barrel Shooter
+### Barrel Blast
 
-_mobile-ready._ Touch pad, mobile bar, reload button (game-barrel-shooter#46), manifest with maskable icon and iPhone hint (game-barrel-shooter#50, PR#53).
+_mobile-ready._ Touch pad, mobile bar, reload button (game-barrel-blast#46), manifest with maskable icon and iPhone hint (game-barrel-blast#50, PR#53).
 
 - [x] Make steering/UI mobile-ready
 - [x] Add what's needed for "App installieren" (manifest, 192/512 + maskable icons, apple-touch-icon, theme-color)
-- [x] iPhone hint for adding to the home screen ("Teilen → Zum Home-Bildschirm") — game-barrel-shooter#50
+- [x] iPhone hint for adding to the home screen ("Teilen → Zum Home-Bildschirm") — game-barrel-blast#50
 - [x] Ability to reload when in fullscreen / installed app
 
 ### Brickfall
@@ -395,7 +395,7 @@ Local `game-*` repos without a hub card: `game-kontrollgruppe` (no playable code
 
 Reference implementations:
 
-- **game-barrel-shooter**: mobile bar and orbit pad (`#mob-bar`, `#cam-pad`), reload button `#reload-btn` (⟳) plus `.hint-reload`, `manifest.webmanifest`, `icons/icon-192.png` and `icon-512.png`, `theme-color`.
+- **game-barrel-blast**: mobile bar and orbit pad (`#mob-bar`, `#cam-pad`), reload button `#reload-btn` (⟳) plus `.hint-reload`, `manifest.webmanifest`, `icons/icon-192.png` and `icon-512.png`, `theme-color`.
 - **game-rhyflitzer**: touch controls (#535); manifest, icons and reload button (game-rhyflitzer#1076, PR#1079); iPhone home-screen hint (game-rhyflitzer#1080, PR#1081: `iosinstall.js`, `shouldShowIosHint`).
 
 Platform notes:

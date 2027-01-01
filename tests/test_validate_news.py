@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import validate_news as vn  # noqa: E402
 
 RUN_DATE = "2026-12-28"
-SLUGS = {"geography-quiz", "barrel-shooter", "rhyflitzer-zuerich"}
+SLUGS = {"geography-quiz", "barrel-blast", "rhyflitzer-zuerich"}
 
 OLD = [{
     "id": "2026-12-12-geo-gleiche-orte",
@@ -89,14 +89,14 @@ def test_existing_post_removed_fails():
 
 def test_four_new_posts_fail():
     new = [post(id=f"{RUN_DATE}-p{i}", game=g) for i, g in
-           enumerate(["geography-quiz", "barrel-shooter", "rhyflitzer-zuerich", "hub"])]
+           enumerate(["geography-quiz", "barrel-blast", "rhyflitzer-zuerich", "hub"])]
     errors = check(new + OLD)
     assert any("4 new post" in e for e in errors), errors
 
 
 def test_three_new_posts_pass():
     new = [post(id=f"{RUN_DATE}-p{i}", game=g) for i, g in
-           enumerate(["geography-quiz", "barrel-shooter", "hub"])]
+           enumerate(["geography-quiz", "barrel-blast", "hub"])]
     assert check(new + OLD) == []
 
 

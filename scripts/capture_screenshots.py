@@ -33,7 +33,7 @@ REPOS = [
     "game-gem-cascade",
     "game-tschau-sepp",
     "game-tank-toys",
-    "game-barrel-shooter",
+    "game-barrel-blast",
     "game-gorillazz",
     "game-esel-running",
     "game-n-s-clone",

@@ -15,7 +15,7 @@ This page adds how online play connects.
 
 | Game | Repo | Solo | Local | Online | Online connect | Switch to relay |
 |---|---|:-:|:-:|:-:|---|---|
-| Barrel Blast | game-barrel-shooter | ✓ | ✓ | ✓ | 1× room code (relay), 2× as fallback | – |
+| Barrel Blast | game-barrel-blast | ✓ | ✓ | ✓ | 1× room code (relay), 2× as fallback | – |
 | Tschau Sepp | game-tschau-sepp | ✓ | – | ✓ | 1× room code (relay), 2× as fallback | – |
 | WORTDUELL | game-wortduell | ✓ | ✓ | ✓ | 1× code (PeerJS public broker) | [#10](https://github.com/freaxnx01/game-wortduell/issues/10) |
 | Neon Pong | game-neon-pong | ✓ | ✓ | ✓ | 2× code | [#6](https://github.com/freaxnx01/game-neon-pong/issues/6) |

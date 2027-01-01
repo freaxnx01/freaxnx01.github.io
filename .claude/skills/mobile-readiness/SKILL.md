@@ -79,7 +79,7 @@ committing.
    `feat(touch): touch controls for phones`.
    Body: what's missing (from the audit), the goal, and the reference implementation
    from **How to** (link the reference issue, e.g. game-rhyflitzer#1076 / #1080,
-   game-barrel-shooter#50). Label `needs-enrichment` only (create it if missing; apply
+   game-barrel-blast#50). Label `needs-enrichment` only (create it if missing; apply
    labels in separate calls). Write issues in English.
 3. Read each issue back (`gh issue view`) and add ` — game-<name>#<N>` to the item in the
    document.
