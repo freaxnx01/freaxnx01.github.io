@@ -14,10 +14,14 @@ hand. **At most 4 games**, never more; 4 makes a clean 2x2 block, 3 one row.
 1. `git fetch` and rebase on `origin/master`, then
    `direnv exec . python3 scripts/featured.py report --days 14`: features and fixes merged
    per repo, Umami visitors, current picks. Longer range if little happened.
-2. Read what the numbers don't say for the top candidates: the latest feature titles
+2. Read the active projects from the private focus file (the `/focus` command names its path).
+   The list follows it: the main project takes position 1, side projects come next if visitors
+   can already play them, finished well-known games fill the rest. Only game names leave that
+   file, never its goals or notes. No focus file → go by the figures alone.
+3. Read what the numbers don't say for the top candidates: the latest feature titles
    (`gh api repos/freaxnx01/<repo>/commits`), `news/posts.json`, the card itself (beta note,
    mobile, gallery, video).
-3. Suggest 3 or 4, each with a one-line reason, and name what drops out and why.
+4. Suggest 3 or 4, each with a one-line reason, and name what drops out and why.
 
 What makes a good list:
 
