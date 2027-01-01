@@ -47,9 +47,10 @@
     return category === "all" || cardCategory === category;
   }
 
-  // Does a card's title satisfy the active search text (case-insensitive substring)?
-  function matchesSearch(title) {
-    return search === "" || title.toLowerCase().indexOf(search) !== -1;
+  // Does a card's searchable text (own title, original title, keywords) contain
+  // the active search text (case-insensitive)?
+  function matchesSearch(text) {
+    return search === "" || text.toLowerCase().indexOf(search) !== -1;
   }
 
   // Does a card satisfy the active Kids-only filter?
@@ -91,7 +92,12 @@
       var modes = (card.getAttribute("data-modes") || "").split(/\s+/);
       var cardCategory = card.getAttribute("data-category") || "";
       var titleEl = card.querySelector(".card__title");
-      var title = titleEl ? titleEl.textContent : "";
+      // One line per name, so a search never matches across two of them.
+      var title = [
+        titleEl ? titleEl.textContent : "",
+        card.getAttribute("data-original-title") || "",
+        card.getAttribute("data-keywords") || ""
+      ].join("\n");
       var cardKids = card.hasAttribute("data-kids");
       var cardWip = card.hasAttribute("data-wip");
       var cardRetro = card.hasAttribute("data-retro");
@@ -241,14 +247,24 @@
     });
   }
 
-  // Sort control: A-Z (document order, cached once) vs newest-added-first.
+  // Sort control: popular (the hand-kept data-popular ranks, then the rest newest
+  // first; the default), A-Z (document order, cached once), newest-added-first.
   var sortSelect = document.getElementById("sort-select");
   var originalOrder = cards.slice();
 
+  function popularRank(card) {
+    return Number(card.getAttribute("data-popular")) || Infinity;
+  }
+
   function sortCards(mode) {
     var ordered;
-    if (mode === "newest") {
+    if (mode === "newest" || mode === "popular") {
       ordered = cards.slice().sort(function (a, b) {
+        if (mode === "popular") {
+          var ra = popularRank(a);
+          var rb = popularRank(b);
+          if (ra !== rb) return ra < rb ? -1 : 1;
+        }
         var da = a.getAttribute("data-added") || "";
         var db = b.getAttribute("data-added") || "";
         if (da === db) return 0;

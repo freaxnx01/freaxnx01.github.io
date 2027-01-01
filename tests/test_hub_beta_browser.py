@@ -172,8 +172,8 @@ def test_wip_filter_shows_no_beta_card(page):
     assert not set(visible) & set(beta_titles(page))
 
 
-def test_beta_card_is_last_under_all_in_both_sorts(page):
-    for value in ("newest", "az", "newest"):
+def test_beta_card_is_last_under_all_in_every_sort(page):
+    for value in ("popular", "az", "newest"):
         set_sort(page, value)
         assert visible_titles(page)[-1] == BETA_TITLE, f"sort={value}"
 
