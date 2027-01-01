@@ -17,14 +17,9 @@ waits for a decision by the maintainer.
 
 ## Open decisions
 
-1. **Installed skill files that are not on agent-workflow `main`:**
-   - `context-usage` (`SKILL.md`, `scripts/watch.py`): versions are on `origin/wt/9d677fe6`.
-   - `processing-test-feedback` (`SKILL.md`): local-only edit; PR #1085 touches the same file
-     with an older approach.
-
-   Only the commands were installed (`setup/link-commands.sh --no-sync`), because the full
-   bootstrap and `/update-commands` would overwrite these files. Proposal: bring them to `main`
-   with a PR first, then run the full install.
+1. **Installed skill files: done.** `processing-test-feedback` is on agent-workflow `main`
+   (PR #1139, replaces #1085). For `context-usage`, `main` was already newer than the
+   installed copy (#819, #820), so a full install or `/update-commands` is safe for the skills.
 2. **Hub "A–Z" sort** is document order, not alphabetical. Not fixed.
 3. **`tests/test_news_browser.py::test_video_is_a_link_with_thumbnail_and_no_iframe`** fails:
    it counts the newsletter iframe (since #61). Older than this work, not fixed.
