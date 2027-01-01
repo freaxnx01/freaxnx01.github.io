@@ -132,6 +132,48 @@
       featured.hidden = primary !== "all" || category !== "all" || search !== "" ||
         kidsOnly || mobileOnly || retroOnly || inspiredOnly;
     }
+    syncAddress();
+  }
+
+  // --- Shareable address: every filter lives in the query string, so
+  // freax.games/?mobile=1 opens the hub already filtered. ---
+  var PARAMS = ["mode", "genre", "kids", "mobile", "retro", "inspired", "q", "sort"];
+  var DEFAULT_SORT = "popular";
+  var sort = DEFAULT_SORT;
+  var sortSelect = document.getElementById("sort-select");
+
+  // Write the current state into `params`; defaults are left out.
+  function stateTo(params) {
+    var state = {
+      mode: primary === "mp" && sub !== "all" ? sub : primary === "all" ? "" : primary,
+      genre: category === "all" ? "" : category,
+      kids: kidsOnly ? "1" : "",
+      mobile: mobileOnly ? "1" : "",
+      retro: retroOnly ? "1" : "",
+      inspired: inspiredOnly ? "1" : "",
+      q: search,
+      sort: sort === DEFAULT_SORT ? "" : sort
+    };
+    // Delete all first, so the same filters always give the same address.
+    PARAMS.forEach(function (name) { params.delete(name); });
+    PARAMS.forEach(function (name) { if (state[name]) params.set(name, state[name]); });
+    return params.toString();
+  }
+
+  // Keep the address bar in step; parameters of others (utm_…) stay.
+  function syncAddress() {
+    var query = stateTo(new URLSearchParams(location.search));
+    var url = location.pathname + (query ? "?" + query : "") + location.hash;
+    if (url === location.pathname + location.search + location.hash) return;
+    try {
+      history.replaceState(history.state, "", url);
+    } catch (e) { /* Safari limits how often this may be called */ }
+  }
+
+  // The link to share: only our own parameters, and a filtered one jumps to the games.
+  function shareLink() {
+    var query = stateTo(new URLSearchParams());
+    return location.origin + location.pathname + (query ? "?" + query + "#all-games" : "");
   }
 
   function setPressed(buttons, activeBtn) {
@@ -249,7 +291,6 @@
 
   // Sort control: popular (the hand-kept data-popular ranks, then the rest newest
   // first; the default), A-Z (document order, cached once), newest-added-first.
-  var sortSelect = document.getElementById("sort-select");
   var originalOrder = cards.slice();
 
   function popularRank(card) {
@@ -284,18 +325,16 @@
 
   if (sortSelect) {
     sortSelect.addEventListener("change", function () {
-      sortCards(sortSelect.value);
+      sort = sortSelect.value;
+      sortCards(sort);
       apply(); // reapply hidden state + re-trigger enter animation in new order
     });
-    // Browsers restore a <select>'s value from history on back/forward
-    // navigation without firing "change" — and they do it after
-    // DOMContentLoaded, via "pageshow", so the dropdown can end up showing
-    // "Newest first" while the grid is still in its default order. Re-sync
-    // whenever the page becomes visible (covers both bfcache restores and
-    // plain reloads where the browser reapplies the remembered value).
+    // Browsers restore form fields from history on back/forward and reload
+    // without firing "change", after DOMContentLoaded. The address holds the
+    // state, so put the fields back in step with it once the page is shown.
     window.addEventListener("pageshow", function () {
-      sortCards(sortSelect.value);
-      apply();
+      sortSelect.value = sort;
+      if (searchInput && searchInput.value.trim().toLowerCase() !== search) searchInput.value = search;
     });
   }
 
@@ -352,5 +391,69 @@
     });
   }
 
+  // Open with the filters named in the address. Unknown values are ignored.
+  function readAddress() {
+    var params = new URLSearchParams(location.search);
+    function press(buttons, attribute, value) {
+      buttons.forEach(function (b) {
+        if (value && value !== "all" && b.getAttribute(attribute) === value) b.click();
+      });
+    }
+    press(primaryBtns, "data-filter", params.get("mode"));
+    press(subBtns, "data-sub", params.get("mode"));
+    press(categoryBtns, "data-category", params.get("genre"));
+    [["kids", kidsToggle], ["mobile", mobileToggle], ["retro", retroToggle], ["inspired", inspiredToggle]]
+      .forEach(function (pair) {
+        if (params.get(pair[0]) === "1" && pair[1]) pair[1].click();
+      });
+    if (searchInput) {
+      search = (params.get("q") || "").trim().toLowerCase();
+      searchInput.value = search;
+    }
+    var wanted = params.get("sort");
+    if (sortSelect) {
+      var known = Array.prototype.some.call(sortSelect.options, function (o) { return o.value === wanted; });
+      sort = known ? wanted : DEFAULT_SORT;
+      sortSelect.value = sort;
+    }
+  }
+
+  // Copy link buttons: an installed web app has no address bar to copy from.
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyOldWay(text); });
+    }
+    return new Promise(function (resolve) { resolve(copyOldWay(text)); });
+  }
+
+  function copyOldWay(text) {
+    var field = document.createElement("textarea");
+    field.value = text;
+    field.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.appendChild(field);
+    field.select();
+    var ok = document.execCommand("copy");
+    field.remove();
+    if (!ok) throw new Error("copy refused");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy-link]"), function (btn) {
+    var label = btn.textContent;
+    var timer;
+    btn.addEventListener("click", function () {
+      function say(text) {
+        btn.textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.textContent = label; }, 2000);
+      }
+      copyText(shareLink()).then(
+        function () { say("✅ Copied"); },
+        function () { say("⚠️ Not copied"); }
+      );
+    });
+  });
+
+  readAddress();
+  sortCards(sort);
   apply();
 })();

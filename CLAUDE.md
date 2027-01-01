@@ -33,6 +33,11 @@ The default sort **Popular** puts well-known games first: cards with `data-popul
 (renumber the others). The search also looks in `data-original-title` and `data-keywords`
 (what people call the game, e.g. Nibbles: `snake`).
 
+The filters live in the address, so a filtered hub can be shared: `/?mobile=1`. Parameters:
+`mode` (solo, mp, local, p2p, wip, beta), `genre`, `kids|mobile|retro|inspired=1`, `q`,
+`sort` (az, newest). The „🔗 Copy link“ buttons (`data-copy-link`) copy it. A new filter needs
+its entry in `stateTo()` and `readAddress()` in `filter.js`.
+
 Playable **prototypes** get a normal card marked `data-beta="true"`, with the `🧪 Beta`
 badge and a `.card__note` line saying what is still missing. `filter.js` has the
 „🧪 Beta & Prototypes“ filter, keeps beta cards last in every sort order and leaves them

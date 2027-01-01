@@ -649,6 +649,8 @@ body { overflow-x: clip; } /* 100vw includes the scrollbar */
   text-decoration: none;
   transition: border-color 0.15s, background 0.15s;
 }
+/* A <button> in the row of links: take over their font. */
+.hub__copy { font: inherit; font-weight: 600; cursor: pointer; }
 .hub__news:hover,
 .hub__news:focus-visible {
   border-color: var(--accent);
