@@ -28,7 +28,7 @@ The **Featured** row above the filters shows copies of the cards marked
 and it hides while a search or filter is active. Choose and change the picks with the
 `featured` skill (`scripts/featured.py report` / `set`).
 
-The default sort **Popular** puts well-known games first: cards with `data-popular="1..n"`
+The default sort **Popular** puts the maintainer's picks first, then well-known games: cards with `data-popular="1..n"`
 (hand-kept, no gaps), then the rest newest first. A new clone of a famous game gets a rank
 (renumber the others). The search also looks in `data-original-title` and `data-keywords`
 (what people call the game, e.g. Nibbles: `snake`).

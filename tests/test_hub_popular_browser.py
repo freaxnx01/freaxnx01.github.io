@@ -5,7 +5,8 @@ import pytest
 
 from tests.test_hub_beta_browser import ROOT, base_url, browser, page  # noqa: F401
 
-TOP = ["Maze Muncher", "Stack Duel", "Space Invaders", "Brickfall"]
+TOP = ["Barrel Blast", "Tschau Sepp", "Rhyflitzer – Map Madness", "Stack Duel",
+       "Cluck & Load", "Space Invaders", "Maze Muncher"]
 SHOWN = ".hub__grid .card:not(.card--hidden)"
 
 
@@ -20,7 +21,7 @@ def test_ranks_are_unique_and_without_gaps():
 
 def test_popular_is_the_default_order(page):  # noqa: F811
     assert page.locator("#sort-select").input_value() == "popular"
-    assert titles(page)[:4] == TOP
+    assert titles(page)[:len(TOP)] == TOP
     got = page.eval_on_selector_all(SHOWN, """els => els.map(e => ({
         rank: +e.dataset.popular || 0, added: e.dataset.added, beta: 'beta' in e.dataset}))""")
     ranked = [c["rank"] for c in got if c["rank"]]
@@ -35,7 +36,7 @@ def test_sort_can_be_switched_and_back(page):  # noqa: F811
     page.select_option("#sort-select", "newest")
     assert titles(page)[0] != TOP[0]
     page.select_option("#sort-select", "popular")
-    assert titles(page)[:4] == TOP
+    assert titles(page)[:len(TOP)] == TOP
 
 
 @pytest.mark.parametrize("word,game", [
